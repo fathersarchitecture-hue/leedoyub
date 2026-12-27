@@ -29,7 +29,8 @@
     .flatpickr-months .flatpickr-month,
     .flatpickr-current-month,
     .flatpickr-weekday { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
-  #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}</style>
+  #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}@media (max-width: 768px) { .btn-action { padding: 12px 14px; min-width: 48px; min-height: 48px; font-size: 13px; } }
+  </style>
   <style>
     * { margin: 0; padding: 0; }
     body {
@@ -257,7 +258,18 @@
       background: none;
       border: none;
       cursor: pointer;
-      padding: 0 4px 0 0;
+      padding: 10px 12px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       color: #00f;
       text-decoration: underline;
     }
@@ -506,7 +518,7 @@
       </div>
       <div class="field">
         <label for="f-description">Description</label>
-        <textarea id="f-description" required></textarea>
+        <textarea id="f-description"></textarea>
       </div>
       <div class="field">
         <label>Images</label>
@@ -907,7 +919,7 @@ var existingFullUrls = [];  // original URLs already in Firestore
         btn.addEventListener("click", function() { openEdit(this.dataset.id); });
       });
       tbody.querySelectorAll(".delete-btn").forEach(function(btn) {
-        btn.addEventListener("click", function() { deleteWork(this.dataset.id); });
+        btn.addEventListener("click", function() { deleteWork(this.dataset.id, this); });
       });
 
       // ── SortableJS 초기화 ──
@@ -996,7 +1008,7 @@ var existingFullUrls = [];  // original URLs already in Firestore
       medium:      document.getElementById("f-medium").value.trim(),
       size:        document.getElementById("f-size").value.trim(),
       year:        parseInt(document.getElementById("f-year").value, 10),
-      description: document.getElementById("f-description").value.trim()
+      description: (document.getElementById("f-description").value || "").trim()
     };
 
     var displayOpts = { maxSizeMB: 0.3, maxWidthOrHeight: 1800, useWebWorker: true, initialQuality: 0.85 };
@@ -1106,8 +1118,9 @@ imageCompression(file, fullOpts).then(function(full) { var fullRef = storage.ref
     uploadNext(0);
   });
 
-  function deleteWork(id) {
-    if (!confirm("Delete this work?")) return;
+  function deleteWork(id, btn) {
+    const workTitle = btn?.closest("tr")?.querySelector(".col-title")?.textContent?.trim() || "this work";
+      if (!confirm(`Delete "${workTitle}"? This cannot be undone.`)) return;
     db.collection("works").doc(id).delete().then(function() {
       loadWorks();
     }).catch(function(err) {
