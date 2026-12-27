@@ -180,7 +180,7 @@
 
     tr.detail-row td {
       padding: 8px 8px 12px 6px;
-      background: #f9f9f9;
+      background: #fff;
       border-bottom: 1px solid #F4F4F4;
       white-space: normal;
     }
@@ -447,7 +447,7 @@ var sorted = works.slice();
 
       var detail = document.createElement("tr");
       detail.className = "detail-row";
-      var caption = esc(work.medium) + ' &mdash; ' + esc(work.size) + ' &mdash; ' + esc(String(work.year));
+      var caption = esc(work.medium) + ' / ' + esc(work.size) + ' / ' + esc(String(work.year));
       detail.innerHTML =
         '<td colspan="' + (mobile ? 4 : 5) + '">' +
           '<div class="detail-inner">' +
@@ -602,7 +602,7 @@ parts.push((exType ? "[" + esc(exType) + "] " : "") + "<em>" + esc(exTitle) + "<
       if (item.venue)     parts.push(esc(item.venue));
 var inner = "- " + parts.join(", ");
 if (item.link) inner += ' <span style="font-size:0.75em">(view)</span>';
-if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(item.dateRange) + "</span>";
+if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(String(item.dateRange).replace(/\u2014/g, '\u2013')) + "</span>";
 if (item.link) exHtml += '<a class="ex-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">' + inner + "</a>" + (item.dateRange ? "" : "<br>");
 else exHtml += inner + (item.dateRange ? "" : "<br>");
     });
