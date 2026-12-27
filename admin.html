@@ -30,7 +30,8 @@
     .flatpickr-current-month,
     .flatpickr-weekday { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
   #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}@media (max-width: 768px) { .btn-action { padding: 12px 14px; min-width: 48px; min-height: 48px; font-size: 13px; } }
-  </style>
+  
+</style>
   <style>
     * { margin: 0; padding: 0; }
     body {
@@ -196,7 +197,7 @@
     #works-table colgroup col.col-medium  { width: auto; }
     #works-table colgroup col.col-size    { width: 120px; }
     #works-table colgroup col.col-year    { width: 55px; }
-    #works-table colgroup col.col-actions { width: 100px; }
+    #works-table colgroup col.col-actions { width: 168px; }
 
     #works-table thead tr {
       border-top: 1px solid #f4f4f4;
@@ -390,7 +391,10 @@
         overflow-y: auto;
       }
     }
-  </style>
+  .actions-wrap { display:flex; gap:6px; align-items:center; justify-content:flex-end; white-space:nowrap; }
+        .actions-wrap .btn-action { flex:0 0 auto; padding:8px 10px; }
+        @media (max-width:640px){ #works-table colgroup col.col-actions{width:140px;} .actions-wrap{gap:4px;} .actions-wrap .btn-action{padding:10px 8px; min-width:44px; min-height:44px; font-size:13px;} }
+    </style>
 </head>
 <body>
 
@@ -908,10 +912,10 @@ var existingFullUrls = [];  // original URLs already in Firestore
           '<td class="col-medium">' + esc(d.medium || "") + '</td>' +
           '<td class="col-size">' + esc(d.size || "") + '</td>' +
           '<td class="col-year">' + esc(String(d.year || "")) + '</td>' +
-          '<td class="col-actions">' +
+          '<td class="col-actions"><div class="actions-wrap">' +
             '<button class="btn-action edit-btn" data-id="' + item.id + '">Edit</button>' +
             '<button class="btn-action del delete-btn" data-id="' + item.id + '">Delete</button>' +
-          '</td>';
+          '</div></td>';
         tbody.appendChild(tr);
       });
 
