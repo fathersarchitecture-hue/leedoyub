@@ -179,7 +179,7 @@
     }
 
     tr.detail-row td {
-      padding: 8px 8px 12px 6px;
+      padding: 8px 8px 12px 4.5vw;
       background: #fff;
       border-bottom: 1px solid #F4F4F4;
       white-space: normal;
@@ -192,7 +192,7 @@
 
     .detail-meta {
       font-size: 11px;
-      color: #555;
+      color: #000; font-weight: 700;
       margin-top: 5px;
     }
 
@@ -447,7 +447,7 @@ var sorted = works.slice();
 
       var detail = document.createElement("tr");
       detail.className = "detail-row";
-      var caption = esc(work.medium) + ' / ' + esc(work.size) + ' / ' + esc(String(work.year));
+      var caption = esc(work.title) + ' / ' + esc(work.medium) + ' / ' + esc(work.size) + ' / ' + esc(String(work.year));
       detail.innerHTML =
         '<td colspan="' + (mobile ? 4 : 5) + '">' +
           '<div class="detail-inner">' +
