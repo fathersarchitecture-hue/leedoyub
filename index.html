@@ -278,7 +278,7 @@
       text-decoration: underline;
     }
 
-  .toggle-all-btn{background:none;border:none;padding:0 1px;cursor:pointer;font-size:12px;line-height:1;color:inherit}a.ex-link,a.ex-link:link,a.ex-link:visited,a.ex-link:hover,a.ex-link:active{color:inherit;text-decoration:none} a.ex-link:hover{text-decoration:underline}</style>
+  .toggle-all-btn{background:none;border:none;padding:0 1px;cursor:pointer;font-size:12px;line-height:1;color:inherit}a.ex-link,a.ex-link:link,a.ex-link:visited,a.ex-link:hover,a.ex-link:active{color:inherit;text-decoration:none} a.ex-link:hover{text-decoration:underline}.detail-desc{font-size:11px;font-weight:700;color:#000;margin-top:1em;white-space:pre-line}#works-table tbody tr.work-row.open,#works-table tbody tr.work-row.open:hover{background:#fff}tr.work-row.open .col-title{color:#4cebc8}</style>
 </head>
 <body>
 <!-- Firebase SDKs -->
@@ -451,8 +451,8 @@ var sorted = works.slice();
       detail.innerHTML =
         '<td colspan="' + (mobile ? 4 : 5) + '">' +
           '<div class="detail-inner">' +
-            '<div>' + esc(work.description) + '</div>' +
-            '<div class="detail-meta">' + caption + '</div>' +
+            
+            '<div class="detail-meta">' + caption + '</div>' + (work.description ? '<div class="detail-desc">' + esc(work.description) + '</div>' : '') +
             '<div class="img-thumb-strip"></div>' +
           '</div>' +
           '<div class="img-expanded">' +
