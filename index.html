@@ -98,7 +98,7 @@
       border-radius: 0;
       padding: 0 3px;
       height: 12px;
-      width: 8%;
+      width: 12%;
       flex-shrink: 0;
       background: #4cebc84f
     }
@@ -127,15 +127,17 @@
 
     #works-table thead th {
       font-size: 11px;
-      font-weight: bold;
+      font-weight: normal;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: normal;
       padding: 1px 6px;
       text-align: left;
       vertical-align: bottom;
       white-space: nowrap;
     }
 
+#works-table td { font-weight: normal; }
+#works-table th.col-title, #works-table td.col-title { font-weight: bold; }
     #works-table thead th.col-index {
       text-align: left;
       cursor: pointer;
@@ -243,8 +245,8 @@
       #header-index-spacer { width: 24px; }
 
       #site-name { padding-left: 3px; }
-      #search-input { margin-left: auto; width: 24%; margin-right: 4%; text-align: right; }
-      #search-input { margin-left: auto; width: 24%; margin-right: 4%; }
+      #search-input { margin-left: auto; width: 32%; margin-right: 4%; text-align: right; }
+      #search-input { margin-left: auto; width: 32%; margin-right: 4%; }
 
       #sidebar { padding-left: 24px; }
       #sidebar.open { max-height: 900px; }
@@ -252,12 +254,15 @@
       #works-table { width: 100%; table-layout: fixed; }
 
       #works-table thead th,
-      #works-table tbody td { padding: 2px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
+      #works-table td { font-weight: normal; }
+#works-table th.col-title,
+#works-table td.col-title { font-weight: bold; }
+#works-table tbody td { padding: 2px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
 
       #works-table tbody td.col-title,
       #works-table tbody td.col-size { white-space: normal; }
 
-      #works-table thead th { font-weight: normal; }
+      #works-table thead th { font-weight: normal; letter-spacing: normal; }
       #works-table thead th.col-title { font-weight: bold; }
 
       .img-expanded img { max-width: 100%; }
