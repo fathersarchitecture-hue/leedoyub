@@ -59,7 +59,7 @@
     }
 
     #sidebar .sb-label {
-      font-weight: bold;
+      font-weight: normal;
     }
 
     /* ── Header ── */
@@ -263,7 +263,7 @@
     }
 
     #sb-contact a {
-      color: #ff391fd5;
+      color: #ff5a45;
       text-decoration: underline;
     }
     #sb-contact a:hover {
@@ -278,7 +278,7 @@
       text-decoration: underline;
     }
 
-  </style>
+  .toggle-all-btn{background:none;border:none;padding:0 1px;cursor:pointer;font-size:12px;line-height:1;color:inherit}a.ex-link,a.ex-link:link,a.ex-link:visited,a.ex-link:hover,a.ex-link:active{color:inherit;text-decoration:none} a.ex-link:hover{text-decoration:underline}</style>
 </head>
 <body>
 <!-- Firebase SDKs -->
@@ -307,11 +307,11 @@
       </colgroup>
       <thead>
         <tr>
-          <th class="col-index" data-col="yearRank" style="cursor:pointer"></th>
+          <th class="col-index" data-col="yearRank"></th>
           <th class="col-title" data-col="title">Title</th>
-          <th class="col-medium" data-col="medium" style="cursor:pointer">Medium</th>
-          <th class="col-size" data-col="size" style="cursor:pointer">Size</th>
-          <th class="col-year" data-col="year" style="cursor:pointer">Year</th>
+          <th class="col-medium" data-col="medium">Medium</th>
+          <th class="col-size" data-col="size">Size</th>
+          <th class="col-year" data-col="year">Year</th>
         </tr>
       </thead>
       <tbody id="works-body"></tbody>
@@ -364,7 +364,7 @@
     document.getElementById("sidebar").classList.toggle("open");
   }
 
-  var colLabels = { yearRank: "", title: "Title", medium: "Medium", size: "Size", year: "Year" };
+  var colLabels = { yearRank: "<button type='button' id='toggle-all' class='toggle-all-btn' title='Open all'>＋</button>", title: "Title", medium: "Medium", size: "Size", year: "Year" };
 
   function isMobile() {
     return window.innerWidth <= 640;
@@ -392,45 +392,25 @@
     var tr = document.querySelector("#works-table thead tr");
     if (isMobile()) {
       tr.innerHTML =
-        '<th class="col-index" data-col="yearRank" style="cursor:pointer"></th>' +
+        '<th class="col-index" data-col="yearRank"></th>' +
         '<th class="col-title" data-col="title">Title</th>' +
-        '<th class="col-size" data-col="size" style="cursor:pointer">Size</th>' +
-        '<th class="col-year" data-col="year" style="cursor:pointer">Year</th>';
+        '<th class="col-size" data-col="size">Size</th>' +
+        '<th class="col-year" data-col="year">Year</th>';
     } else {
       tr.innerHTML =
-        '<th class="col-index" data-col="yearRank" style="cursor:pointer"></th>' +
+        '<th class="col-index" data-col="yearRank"></th>' +
         '<th class="col-title" data-col="title">Title</th>' +
-        '<th class="col-medium" data-col="medium" style="cursor:pointer">Medium</th>' +
-        '<th class="col-size" data-col="size" style="cursor:pointer">Size</th>' +
-        '<th class="col-year" data-col="year" style="cursor:pointer">Year</th>';
+        '<th class="col-medium" data-col="medium">Medium</th>' +
+        '<th class="col-size" data-col="size">Size</th>' +
+        '<th class="col-year" data-col="year">Year</th>';
     }
-    attachTheadListeners();
-  }
-
-  function attachTheadListeners() {
-    document.querySelectorAll("#works-table thead th[data-col]").forEach(function(th) {
-      if (th.getAttribute("data-col") === "title") return;
-      th.addEventListener("click", function() {
-        var col = this.getAttribute("data-col");
-        if (sortCol === col) {
-          sortDesc = !sortDesc;
-        } else {
-          sortCol = col;
-          sortDesc = true;
-        }
-        updateHeaders();
-        buildTable();
-        var q = document.getElementById("search-input").value.toLowerCase();
-        if (q) filterRows(q);
-      });
-    });
-  }
+    }
 
   function updateHeaders() {
     document.querySelectorAll("#works-table thead th[data-col]").forEach(function(th) {
       var col = th.getAttribute("data-col");
       var label = colLabels[col];
-      th.innerHTML = (col === sortCol) ? label + " " + (sortDesc ? "&#9660;" : "&#9650;") : label;
+    th.innerHTML = label;
     });
   }
 
@@ -440,6 +420,7 @@ function renderTable() {
   updateThead();
   updateHeaders();
   buildTable();
+  updateToggleAll();
   var q = document.getElementById("search-input").value.toLowerCase();
   if (q) filterRows(q);
   window.scrollTo(0, scrollY); // 스크롤 위치 복원
@@ -447,21 +428,11 @@ function renderTable() {
 
   function buildTable() {
     var tbody = document.getElementById("works-body");
+  var openWorks = allRows.filter(function(r) { return r.detail.classList.contains("open"); }).map(function(r) { return r.work; });
     tbody.innerHTML = "";
     allRows = [];
 
-    var sorted = works.slice().sort(function(a, b) {
-      if (!sortCol) return 0;
-      var cmp;
-      if (sortCol === "yearRank" || sortCol === "year") {
-        cmp = a[sortCol] - b[sortCol];
-      } else {
-        var av = (a[sortCol] || "").toLowerCase();
-        var bv = (b[sortCol] || "").toLowerCase();
-        cmp = av < bv ? -1 : av > bv ? 1 : 0;
-      }
-      return sortDesc ? -cmp : cmp;
-    });
+var sorted = works.slice();
 
     var mobile = isMobile();
     sorted.forEach(function(work) {
@@ -500,13 +471,14 @@ function renderTable() {
           thumb.alt = work.title;
           thumb.addEventListener("click", function(e) {
             e.stopPropagation();
-            var alreadyOpen = expanded.classList.contains("open") && bigImg.src === url;
+            var fullUrl = (work.imageUrlsFull && work.imageUrlsFull[idx]) || url;
+        var alreadyOpen = expanded.classList.contains("open") && bigImg.src === fullUrl;
             // Deactivate all thumbs
             strip.querySelectorAll("img").forEach(function(t) { t.classList.remove("active"); });
             if (alreadyOpen) {
               expanded.classList.remove("open");
             } else {
-              bigImg.src = url;
+              bigImg.src = fullUrl;
               expanded.classList.add("open");
               thumb.classList.add("active");
             }
@@ -518,6 +490,7 @@ function renderTable() {
       tr.addEventListener("click", function() {
         if (docTouchMoved) return;
         detail.classList.toggle("open");
+      updateToggleAll();
         if (!detail.classList.contains("open")) {
           var exp = detail.querySelector(".img-expanded");
           if (exp) { exp.classList.remove("open"); }
@@ -552,6 +525,7 @@ function renderTable() {
       tbody.appendChild(detail);
       allRows.push({ work: work, tr: tr, detail: detail });
     });
+  allRows.forEach(function(r) { if (openWorks.indexOf(r.work) !== -1) { r.tr.classList.add("open"); r.detail.classList.add("open"); } });
   }
 
   document.getElementById("search-input").addEventListener("input", function() {
@@ -566,6 +540,7 @@ function renderTable() {
       row.detail.style.display = hide ? "none" : "";
       if (hide) row.detail.classList.remove("open");
     });
+  updateToggleAll();
   }
 
   // Load profile from Firestore
@@ -596,10 +571,10 @@ function renderTable() {
     // Other links
     var otherLinks = d.otherLinks || [];
     if (otherLinks.length) {
-      var linksHtml = '<p>Other links: ';
+      var linksHtml = '<p><span class="sb-label">Other links:</span><br>';
       otherLinks.forEach(function(link, i) {
-        if (i > 0) linksHtml += '&nbsp;&nbsp;';
-        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener">📎</a>';
+        linksHtml += '- ';
+        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener"><span style="font-size:0.75em">(view)</span></a><br>';
       });
       linksHtml += '</p>';
       document.getElementById("sb-links").innerHTML = linksHtml;
@@ -615,15 +590,23 @@ function renderTable() {
       });
       if (!items.length) return;            // 비어 있는 섹션은 숨김
       if (exHtml) exHtml += "<br>";
-      exHtml += '<p><span class="sb-label">' + g[1] + '</span></p>';
-      items.forEach(function(item, i) {
-        if (i > 0) exHtml += "<br>";
-        exHtml += "<p>";
-        if (item.title)     exHtml += "<em>" + esc(item.title) + "</em><br>";
-        if (item.dateRange) exHtml += esc(item.dateRange) + "<br>";
-        if (item.venue)     exHtml += esc(item.venue);
-        exHtml += "</p>";
-      });
+    exHtml += '<p><span class="sb-label">' + g[1] + ':</span><br>';
+    items.forEach(function(item) {
+      var parts = [];
+      if (item.title) {
+var exType = item.type || (((item.title || "").match(/\((Solo|Duo|Group)( Exhibition)?\)/i) || [])[1] || "");
+exType = exType ? exType.charAt(0).toUpperCase() + exType.slice(1).toLowerCase() : "";
+var exTitle = exType ? item.title.replace(/\s*\((Solo|Duo|Group)( Exhibition)?\)/i, "") : item.title;
+parts.push((exType ? "[" + esc(exType) + "] " : "") + "<em>" + esc(exTitle) + "</em>");
+}
+      if (item.venue)     parts.push(esc(item.venue));
+var inner = "- " + parts.join(", ");
+if (item.link) inner += ' <span style="font-size:0.75em">(view)</span>';
+if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(item.dateRange) + "</span>";
+if (item.link) exHtml += '<a class="ex-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">' + inner + "</a>" + (item.dateRange ? "" : "<br>");
+else exHtml += inner + (item.dateRange ? "" : "<br>");
+    });
+    exHtml += "</p>";
     });
     if (exHtml) document.getElementById("sb-upcoming").innerHTML = exHtml;
   });
@@ -638,24 +621,43 @@ function renderTable() {
         title: d.title || "",
         medium: d.medium || "",
         size: d.size || "",
-        year: d.year || 0,
+        year: d.year || 0, order: (typeof d.order === "number" ? d.order : null),
         description: d.description || "",
-        imageUrls: d.imageUrls || []
+        imageUrls: d.imageUrls || [], imageUrlsFull: d.imageUrlsFull || []
       });
     });
 
     // Assign yearRank: 1 = oldest, N = newest
-    var byYear = works.slice().sort(function(a, b) { return a.year - b.year; });
-    byYear.forEach(function(w, i) { w.yearRank = i + 1; });
+if (works.some(function(w) { return w.order !== null; })) {
+works.sort(function(a, b) { return (a.order === null ? 9999 : a.order) - (b.order === null ? 9999 : b.order); });
+} else {
+works.sort(function(a, b) { return (b.year || 0) - (a.year || 0); });
+}
+works.forEach(function(w, i) { w.yearRank = works.length - i; });
 
     renderTable();
   });
 
 var resizeTimer;
-var lastWidth = window.innerWidth;
+function updateToggleAll() {
+  var btn = document.getElementById("toggle-all");
+  if (!btn) return;
+  var vis = allRows.filter(function(r) { return r.tr.style.display !== "none"; });
+  var allOpen = vis.length > 0 && vis.every(function(r) { return r.detail.classList.contains("open"); });
+  btn.textContent = allOpen ? "－" : "＋";
+  btn.title = allOpen ? "Close all" : "Open all";
+}
+document.addEventListener("click", function(e) {
+  if (e.target.id !== "toggle-all") return;
+  var vis = allRows.filter(function(r) { return r.tr.style.display !== "none"; });
+  var allOpen = vis.length > 0 && vis.every(function(r) { return r.detail.classList.contains("open"); });
+  vis.forEach(function(r) { r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
+  updateToggleAll();
+});
+var lastMobile = isMobile();
 window.addEventListener("resize", function() {
-  if (window.innerWidth !== lastWidth) {
-    lastWidth = window.innerWidth;
+  if (isMobile() !== lastMobile) {
+    lastMobile = isMobile();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(renderTable, 150);
   }

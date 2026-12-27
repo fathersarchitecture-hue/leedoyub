@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>삼청동 지도 테스트</title>
+<style>
+:root{--bg:#fff;--fg:#08001A;--line:#ddd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111014;--fg:#f4f3f7;--line:#333;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.5 sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1{font-size:16px;margin:12px 16px}
+form{display:flex;gap:8px;margin:0 16px 12px}
+input{flex:1;min-width:0;height:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:0 8px;font-size:16px}
+button{height:44px;border:0;background:var(--fg);color:var(--bg);padding:0 14px}
+#map{flex:1;min-height:240px}
+ul{list-style:none;margin:0;padding:0;max-height:38%;overflow:auto}
+li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<h1>삼청동 갤러리 · Samcheong galleries</h1>
+<form id="f"><input id="key" placeholder="카카오 JavaScript 키" autocomplete="off"><button>지도 열기</button></form>
+<div id="map"></div>
+<ul id="list"></ul>
+<script>
+// [검색어, 직접 만든 영어 이름]
+const GALLERIES = [
+  ['국제갤러리','Kukje Gallery'],
+  ['갤러리현대','Gallery Hyundai'],
+  ['학고재','Hakgojae Gallery'],
+  ['PKM갤러리','PKM Gallery'],
+  ['국립현대미술관 서울','MMCA Seoul']
+];
+const list = document.getElementById('list');
+function row(text, url){
+  const li = document.createElement('li');
+  li.textContent = text;
+  if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='도보 길찾기';li.append(a)}
+  list.append(li);
+}
+function load(key){
+  const s = document.createElement('script');
+  s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(key);
+  s.onerror = () => row('지도를 불러오지 못했어요. 키, 도메인 등록, 카카오맵 사용 설정을 확인하세요.');
+  s.onload = () => kakao.maps.load(draw);
+  document.head.append(s);
+}
+function draw(){
+  document.getElementById('f').hidden = true;
+  const center = new kakao.maps.LatLng(37.5805, 126.9805);
+  const map = new kakao.maps.Map(document.getElementById('map'), {center, level:4});
+  const places = new kakao.maps.services.Places();
+  GALLERIES.forEach(([ko,en]) => {
+    places.keywordSearch(ko, (data, status) => {
+      if(status !== kakao.maps.services.Status.OK){row(en + ' · 검색 실패');return}
+      const p = data[0];
+      const pos = new kakao.maps.LatLng(p.y, p.x);
+      new kakao.maps.Marker({map, position:pos});
+      const label = document.createElement('div');
+      label.textContent = en;
+      label.style.cssText = 'background:#08001A;color:#fff;padding:2px 6px;font-size:12px';
+      new kakao.maps.CustomOverlay({map, position:pos, content:label, yAnchor:2.6});
+      row(en + ' (' + p.place_name + ')', 'https://map.kakao.com/link/by/walk/' +
+        '삼청로 입구,37.5759,126.9800/' + encodeURIComponent(p.place_name.replace(/,/g,' ')) + ',' + p.y + ',' + p.x);
+    }, {location:center, radius:2000});
+  });
+}
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const k = document.getElementById('key').value.trim();
+  if(k) load(k);
+};
+</script>
+</body>
+</html>
