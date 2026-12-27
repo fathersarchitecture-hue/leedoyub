@@ -29,7 +29,7 @@
     .flatpickr-months .flatpickr-month,
     .flatpickr-current-month,
     .flatpickr-weekday { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
-  #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}/* 모바일 규칙을 모든 화면 너비에 적용 */ @media (min-width: 0px) { .btn-action { padding: 12px 14px; min-width: 48px; min-height: 48px; font-size: 13px; } }
+  #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}@media (max-width: 768px) { .btn-action { padding: 12px 14px; min-width: 48px; min-height: 48px; font-size: 13px; } }
   
 </style>
   <style>
@@ -373,7 +373,7 @@
 
     button[type="submit"] { font-weight: bold; }
 
-    /* 모바일 규칙을 모든 화면 너비에 적용 */ @media (min-width: 0px) {
+    @media (max-width: 680px) {
       /* Save Profile button row */
       #profile-form > div[style*="margin-top:10px"] {
         display: block !important;
@@ -393,10 +393,8 @@
     }
   .actions-wrap { display:flex; gap:6px; align-items:center; justify-content:flex-end; white-space:nowrap; }
         .actions-wrap .btn-action { flex:0 0 auto; padding:8px 10px; }
-        /* 모바일 규칙을 모든 화면 너비에 적용 */ @media (min-width: 0px){ #works-table colgroup col.col-actions{width:140px;} .actions-wrap{gap:4px;} .actions-wrap .btn-action{padding:10px 8px; min-width:44px; min-height:44px; font-size:13px;} }
-        /* PC에서도 모바일과 동일하게: 너비를 모바일 기준 640px로 제한하고 가운데 정렬 */
-    body { width: calc(100% - 16px); max-width: 640px; margin-left: auto; margin-right: auto; }
-  </style>
+        @media (max-width:640px){ #works-table colgroup col.col-actions{width:140px;} .actions-wrap{gap:4px;} .actions-wrap .btn-action{padding:10px 8px; min-width:44px; min-height:44px; font-size:13px;} }
+    </style>
 </head>
 <body>
 
