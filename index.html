@@ -489,7 +489,7 @@ var sorted = works.slice();
 
       tr.addEventListener("click", function() {
         if (docTouchMoved) return;
-        detail.classList.toggle("open");
+        detail.classList.toggle("open"); tr.classList.toggle("open", detail.classList.contains("open"));
       updateToggleAll();
         if (!detail.classList.contains("open")) {
           var exp = detail.querySelector(".img-expanded");
