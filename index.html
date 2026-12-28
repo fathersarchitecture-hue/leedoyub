@@ -253,7 +253,7 @@
       #sidebar { padding-left: 24px; }
       #sidebar.open { max-height: 900px; }
 
-      #works-table { width: 96%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(58.67% - 4px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: calc(9.5% + 4px) !important; }
+      #works-table { width: 96%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(68.17% - 37.6px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: 37.6px !important; }
 
       #works-table thead th,
       #works-table td { font-weight: normal; }
@@ -402,9 +402,9 @@
     if (isMobile()) {
       cg.innerHTML =
         '<col class="col-index" style="width:8%">' +
-        '<col class="col-title" style="width:calc(58.67% - 4px)">' +
+        '<col class="col-title" style="width:calc(68.17% - 37.6px)">' +
         '<col class="col-size" style="width:23.83%">' +
-        '<col class="col-year" style="width:calc(9.5% + 4px)">';
+        '<col class="col-year" style="width:37.6px">';
     } else {
       cg.innerHTML =
         '<col class="col-index" style="width:50px">' +
