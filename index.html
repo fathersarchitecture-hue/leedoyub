@@ -108,7 +108,8 @@
 
     /* ── Works table ── */
     #works-table {
-    width: 100%;
+    /* Reserve scrollbar width so YEAR is not covered by it */
+    width: calc(100% - 17px);
     color: #000;
       border-collapse: collapse; line-height: 1.4;
       table-layout: fixed;
@@ -401,8 +402,8 @@
     if (isMobile()) {
       cg.innerHTML =
         '<col class="col-index" style="width:8%">' +
-        '<col class="col-title" style="width:61%">' +
-        '<col class="col-size" style="width:22%">' +
+        '<col class="col-title" style="width:calc(56% + 10.88px)">' +
+        '<col class="col-size" style="width:calc(27% - 10.88px)">' +
         '<col class="col-year" style="width:9%">';
     } else {
       cg.innerHTML =
