@@ -26,9 +26,13 @@
       background-color: #FFFFFF;
       overscroll-behavior: none;
       -webkit-overflow-scrolling: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
 
 
     }
+
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; background: transparent; }
 
     a { color: #00f; }
     a:visited { color: #551a8b; }
@@ -43,8 +47,8 @@
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
-      padding-left: 4vw;
-  padding-right: 4vw;
+      padding-left: 3vw;
+  padding-right: 3vw;
     }
 
     #sidebar.open {
@@ -253,7 +257,7 @@
       #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); text-align: right; }
       #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); }
 
-      #sidebar { padding-left: 4vw; padding-right: 4vw; }
+      #sidebar { padding-left: 3vw; padding-right: 3vw; }
       #sidebar.open { max-height: 900px; }
 
       #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
