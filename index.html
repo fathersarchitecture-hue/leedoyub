@@ -593,7 +593,7 @@ var sorted = works.slice();
     var email     = (d.email || "").trim();
     var instagram = (d.instagram || "").trim();
     var contactLinks = [];
-      if (email) contactLinks.push('<a href="mailto:' + esc(email) + '">email</a>');
+        if (email) contactLinks.push('<a href="#" id="sb-email-copy">email</a><span id="sb-email-copied" style="display:none"> copied</span>');
       if (phone) contactLinks.push('<a href="tel:' + esc(phone.replace(/\s/g, "")) + '">phone</a>');
       if (instagram) {
         var handle = instagram.replace(/^@/, "");
@@ -602,6 +602,33 @@ var sorted = works.slice();
       if (contactLinks.length) {
         var contactList = contactLinks.length > 1 ? contactLinks.slice(0, -1).join(", ") + " or " + contactLinks[contactLinks.length - 1] : contactLinks[0];
         document.getElementById("sb-contact").innerHTML = '<p>Proposals and enquiries: ' + contactList + '.</p>';
+        var emailCopy = document.getElementById("sb-email-copy");
+        if (emailCopy) {
+          emailCopy.addEventListener("click", function (e) {
+            e.preventDefault();
+            function showCopied() {
+              var fb = document.getElementById("sb-email-copied");
+              if (!fb) return;
+              fb.style.display = "inline";
+              setTimeout(function () { fb.style.display = "none"; }, 1600);
+            }
+            function fallbackCopy() {
+              var ta = document.createElement("textarea");
+              ta.value = email;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { if (document.execCommand("copy")) showCopied(); } catch (err) {}
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(showCopied, fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+        }
       }
 
     // Other links
