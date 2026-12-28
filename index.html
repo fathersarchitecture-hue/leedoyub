@@ -593,8 +593,8 @@ var sorted = works.slice();
     var email     = (d.email || "").trim();
     var instagram = (d.instagram || "").trim();
     var contactLinks = [];
-        if (email) contactLinks.push('<a href="#" id="sb-email-copy">email</a><span id="sb-email-copied" style="display:none"> copied</span>');
-      if (phone) contactLinks.push('<a href="tel:' + esc(phone.replace(/\s/g, "")) + '">phone</a>');
+        if (email) contactLinks.push('<a href="#" id="sb-email-copy">Email</a><span id="sb-email-copied" style="display:none"> copied</span>');
+      if (phone) contactLinks.push('<a href="tel:' + esc(phone.replace(/\s/g, "")) + '">Phone</a>');
       if (instagram) {
         var handle = instagram.replace(/^@/, "");
         contactLinks.push('<a href="https://instagram.com/' + esc(handle) + '" target="_blank" rel="noopener">Instagram</a>');
