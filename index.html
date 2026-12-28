@@ -43,8 +43,8 @@
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
-      padding-left: 8vw;
-  padding-right: 8vw;
+      padding-left: 4vw;
+  padding-right: 4vw;
     }
 
     #sidebar.open {
@@ -99,7 +99,7 @@
       border-radius: 0;
       padding: 0 3px;
       height: 12px;
-      width: 12%; margin-left: auto;
+      width: 12%; margin-left: auto; margin-right: calc(1vw - 8px);
       flex-shrink: 0;
       background: #4cebc84f
     }
@@ -108,9 +108,11 @@
 }
 
     /* ── Works table ── */
-    #works-table {
-    /* Reserve scrollbar width so YEAR is not covered by it */
-    width: calc(100% - 17px);
+    /* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
+  #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
+  #works-table {
+    /* Fill the 1vw-margin wrap; column ratios stay relative to this width. */
+    width: 100%;
     color: #000;
       border-collapse: collapse; line-height: 1.4;
       table-layout: fixed;
@@ -248,13 +250,14 @@
       #header-index-spacer { width: 24px; }
 
       #site-name { padding-left: 3px; }
-      #search-input { margin-left: auto; width: 32%; margin-right: 4%; text-align: right; }
-      #search-input { margin-left: auto; width: 32%; margin-right: 4%; }
+      #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); text-align: right; }
+      #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); }
 
-      #sidebar { padding-left: 8vw; padding-right: 8vw; }
+      #sidebar { padding-left: 4vw; padding-right: 4vw; }
       #sidebar.open { max-height: 900px; }
 
-      #works-table { width: 96%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(68.17% - 37.6px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: 37.6px !important; }
+      #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
+    #works-table { width: 100%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(68.17% - 37.6px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: 37.6px !important; }
 
       #works-table thead th,
       #works-table td { font-weight: normal; }
