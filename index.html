@@ -63,6 +63,10 @@
       margin-bottom: 14px;
     }
 
+    #sidebar #sb-bio {
+      padding-right: 5vw;
+    }
+
     #sidebar .sb-label {
       font-weight: normal;
     }
@@ -601,7 +605,7 @@ var sorted = works.slice();
       }
       if (contactLinks.length) {
         var contactList = contactLinks.length > 1 ? contactLinks.slice(0, -1).join(", ") + " or " + contactLinks[contactLinks.length - 1] : contactLinks[0];
-        document.getElementById("sb-contact").innerHTML = '<p>Proposals and enquiries: ' + contactList + '.</p>';
+        document.getElementById("sb-contact").innerHTML = '<p>Proposals and enquiries: ' + contactList + '</p>';
         var emailCopy = document.getElementById("sb-email-copy");
         if (emailCopy) {
           emailCopy.addEventListener("click", function (e) {
