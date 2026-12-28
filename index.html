@@ -117,7 +117,13 @@
 
     /* ── Works table ── */
     /* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
-  #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
+  @media (min-width: 701px) {
+  #page-header { position: relative; padding-top: 16px; }
+  #search-input { position: absolute; left: calc(65.19vw + 1px); top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+  #search-input::placeholder { color: #a0a0a0; text-align: left; }
+}
+
+#works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
   #works-table {
     /* Fill the 1vw-margin wrap; column ratios stay relative to this width. */
     width: 100%;
