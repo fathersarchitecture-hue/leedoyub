@@ -280,10 +280,10 @@
 
     #sb-contact a {
       color: #000;
-      text-decoration: none;
+      text-decoration: underline;
     }
     #sb-contact a:hover {
-      text-decoration: none;
+      text-decoration: underline;
     }
 
     #sb-links a {
@@ -592,17 +592,17 @@ var sorted = works.slice();
     var phone     = (d.phone || "").trim();
     var email     = (d.email || "").trim();
     var instagram = (d.instagram || "").trim();
-    var contactHtml = (phone || email || instagram) ? '<p><span class="sb-label">Contacts:</span><br>' : "";
-    if (phone)     contactHtml += '- Tel. <a href="tel:' + esc(phone.replace(/\\s/g, "")) + '">' + esc(phone) + '</a><br>';
-    if (email)     contactHtml += '- Email <a href="mailto:' + esc(email) + '">' + esc(email) + '</a><br>';
-    if (instagram) {
-      var handle = instagram.replace(/^@/, "");
-      contactHtml += '- Instagram <a href="https://instagram.com/' + esc(handle) + '" target="_blank" rel="noopener">' + esc(instagram) + '</a><br>';
-    }
-    if (contactHtml) {
-      if (contactHtml) contactHtml += '</p>';
-      document.getElementById("sb-contact").innerHTML = contactHtml;
-    }
+    var contactLinks = [];
+      if (email) contactLinks.push('<a href="mailto:' + esc(email) + '">email</a>');
+      if (phone) contactLinks.push('<a href="tel:' + esc(phone.replace(/\s/g, "")) + '">phone</a>');
+      if (instagram) {
+        var handle = instagram.replace(/^@/, "");
+        contactLinks.push('<a href="https://instagram.com/' + esc(handle) + '" target="_blank" rel="noopener">Instagram</a>');
+      }
+      if (contactLinks.length) {
+        var contactList = contactLinks.length > 1 ? contactLinks.slice(0, -1).join(", ") + " or " + contactLinks[contactLinks.length - 1] : contactLinks[0];
+        document.getElementById("sb-contact").innerHTML = '<p>Proposals and enquiries: ' + contactList + '.</p>';
+      }
 
     // Other links
     var otherLinks = d.otherLinks || [];
