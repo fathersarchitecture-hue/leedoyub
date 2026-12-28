@@ -650,10 +650,10 @@ var sorted = works.slice();
     // Exhibitions (Current / Upcoming)
     var exhibitions = d.upcoming || [];
     var exHtml = "";
-    [["current", "Current"], ["upcoming", "Upcoming"]].forEach(function(g) {
-      var items = exhibitions.filter(function(it) {
+        [["exhibitions", "Exhibitions"]].forEach(function(g) {
+      var items = exhibitions.slice().sort(function(a,b){return (a.status==="current"?0:1)-(b.status==="current"?0:1);}).filter(function(it) {
         // status가 없는 예전 데이터는 upcoming으로 처리
-        return (it.status === "current" ? "current" : "upcoming") === g[0];
+          return true;
       });
       if (!items.length) return;            // 비어 있는 섹션은 숨김
       if (exHtml) exHtml += "<br>";
@@ -668,10 +668,9 @@ parts.push((exType ? "[" + esc(exType) + "] " : "") + "<em>" + esc(exTitle) + "<
 }
       if (item.venue)     parts.push(esc(item.venue));
 var inner = "- " + parts.join(", ");
-if (item.link) inner += ' <span style="color:#000;text-decoration:underline">view</span>';
+        if (item.link) inner += ' <a href="' + esc(item.link) + '" target="_blank" rel="noopener"><span style="color:#000;text-decoration:underline">view</span></a>';
 if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(String(item.dateRange).replace(/\u2014/g, '\u2013')) + "</span>";
-if (item.link) exHtml += '<a class="ex-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">' + inner + "</a>" + (item.dateRange ? "" : "<br>");
-else exHtml += inner + (item.dateRange ? "" : "<br>");
+        exHtml += inner + (item.dateRange ? "" : "<br>");
     });
     exHtml += "</p>";
     });
