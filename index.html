@@ -139,7 +139,7 @@
     }
 
 #works-table td { font-weight: normal; }
-#works-table th.col-title, #works-table td.col-title { font-weight: 500; }
+#works-table th.col-title, #works-table td.col-title { font-weight: 600; }
     #works-table thead th.col-index {
       text-align: left;
       cursor: pointer;
@@ -253,19 +253,19 @@
       #sidebar { padding-left: 24px; }
       #sidebar.open { max-height: 900px; }
 
-      #works-table { width: 100%; table-layout: fixed; }
+      #works-table { width: 96%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(58.67% - 4px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: calc(9.5% + 4px) !important; }
 
       #works-table thead th,
       #works-table td { font-weight: normal; }
 #works-table th.col-title,
-#works-table td.col-title { font-weight: 500; }
+#works-table td.col-title { font-weight: 600; }
 #works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
 
       #works-table tbody td.col-title,
       #works-table tbody td.col-size { white-space: normal; }
 
       #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
-      #works-table thead th.col-title { font-weight: 500; }
+      #works-table thead th.col-title { font-weight: 600; }
 
       .img-expanded img { max-width: 100%; }
     }
@@ -402,9 +402,9 @@
     if (isMobile()) {
       cg.innerHTML =
         '<col class="col-index" style="width:8%">' +
-        '<col class="col-title" style="width:calc(56% + 22.88px)">' +
-        '<col class="col-size" style="width:calc(27% - 26.88px)">' +
-        '<col class="col-year" style="width:calc(9% + 4px)">';
+        '<col class="col-title" style="width:calc(58.67% - 4px)">' +
+        '<col class="col-size" style="width:23.83%">' +
+        '<col class="col-year" style="width:calc(9.5% + 4px)">';
     } else {
       cg.innerHTML =
         '<col class="col-index" style="width:50px">' +
