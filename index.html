@@ -118,7 +118,7 @@
     #works-table colgroup col.col-title   { width: 31%; }
     #works-table colgroup col.col-medium,
     #works-table colgroup col.col-size   { width: auto; }
-    #works-table colgroup col.col-year   { width: 40px; }
+    #works-table colgroup col.col-year   { width: 34px; }
   #works-table th.col-year, #works-table td.col-year { text-align: left; padding-right: 0; }
 
     #works-table thead tr {
@@ -130,7 +130,7 @@
       font-size: 11px;
       font-weight: normal;
       text-transform: uppercase;
-      letter-spacing: normal;
+      letter-spacing: 0.05em;
       padding: 1px 6px;
       text-align: left;
       vertical-align: bottom;
@@ -138,7 +138,7 @@
     }
 
 #works-table td { font-weight: normal; }
-#works-table th.col-title, #works-table td.col-title { font-weight: bold; }
+#works-table th.col-title, #works-table td.col-title { font-weight: 600; }
     #works-table thead th.col-index {
       text-align: left;
       cursor: pointer;
@@ -257,14 +257,14 @@
       #works-table thead th,
       #works-table td { font-weight: normal; }
 #works-table th.col-title,
-#works-table td.col-title { font-weight: bold; }
+#works-table td.col-title { font-weight: 600; }
 #works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
 
       #works-table tbody td.col-title,
       #works-table tbody td.col-size { white-space: normal; }
 
-      #works-table thead th { font-weight: normal; letter-spacing: normal; }
-      #works-table thead th.col-title { font-weight: bold; }
+      #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
+      #works-table thead th.col-title { font-weight: 600; }
 
       .img-expanded img { max-width: 100%; }
     }
@@ -401,16 +401,16 @@
     if (isMobile()) {
       cg.innerHTML =
         '<col class="col-index" style="width:8%">' +
-        '<col class="col-title" style="width:56%">' +
+        '<col class="col-title" style="width:61%">' +
         '<col class="col-size" style="width:22%">' +
-        '<col class="col-year" style="width:14%">';
+        '<col class="col-year" style="width:9%">';
     } else {
       cg.innerHTML =
         '<col class="col-index" style="width:50px">' +
         '<col class="col-title" style="width:31%">' +
         '<col class="col-medium">' +
         '<col class="col-size">' +
-        '<col class="col-year" style="width:60px">';
+        '<col class="col-year" style="width:34px">';
     }
   }
 
