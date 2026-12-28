@@ -272,11 +272,11 @@
     }
 
     #sb-contact a {
-      color: #ff5a45;
-      text-decoration: underline;
+      color: #000;
+      text-decoration: none;
     }
     #sb-contact a:hover {
-      text-decoration: underline;
+      text-decoration: none;
     }
 
     #sb-links a {
@@ -602,7 +602,7 @@ var sorted = works.slice();
       var linksHtml = '<p><span class="sb-label">Other links:</span><br>';
       otherLinks.forEach(function(link, i) {
         linksHtml += '- ';
-        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener"><span style="font-size:0.75em">(view)</span></a><br>';
+        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener"><span style="font-size:0.75em;color:#ff5a45">(view)</span></a><br>';
       });
       linksHtml += '</p>';
       document.getElementById("sb-links").innerHTML = linksHtml;
@@ -629,7 +629,7 @@ parts.push((exType ? "[" + esc(exType) + "] " : "") + "<em>" + esc(exTitle) + "<
 }
       if (item.venue)     parts.push(esc(item.venue));
 var inner = "- " + parts.join(", ");
-if (item.link) inner += ' <span style="font-size:0.75em">(view)</span>';
+if (item.link) inner += ' <span style="font-size:0.75em;color:#ff5a45">(view)</span>';
 if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(String(item.dateRange).replace(/\u2014/g, '\u2013')) + "</span>";
 if (item.link) exHtml += '<a class="ex-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">' + inner + "</a>" + (item.dateRange ? "" : "<br>");
 else exHtml += inner + (item.dateRange ? "" : "<br>");
