@@ -227,6 +227,13 @@ tr.detail-row td {
       display: block;
       margin: 0 auto;
     }
+.img-magnifier { display: none; }
+@media (min-width: 701px) {
+  .img-expanded { position: relative; }
+  .img-expanded img { cursor: none; }
+  .img-magnifier { position: absolute; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.25); box-shadow: 0 2px 12px rgba(0,0,0,0.18); background-color: #fff; background-repeat: no-repeat; pointer-events: none; transform: translate(-50%, -50%); z-index: 5; }
+  .img-magnifier.on { display: block; }
+}
 .img-expanded-caption {
     text-align: center;
       font-size: 11px;
@@ -522,13 +529,30 @@ var sorted = works.slice();
             
             '<div class="detail-meta">' + caption + '</div>' + (work.description ? '<div class="detail-desc">' + esc(work.description) + '</div>' : '') +
             '<div class="img-thumb-strip"></div>' + '<div class="img-expanded">' +
-            '<img src="" alt="' + esc(work.title) + '" />' +
+            '<img src="" alt="' + esc(work.title) + '" /><div class="img-magnifier"></div>' +
           '</div></div>' + '</td>';
 
       if (work.imageUrls && work.imageUrls.length) {
         var strip    = detail.querySelector(".img-thumb-strip");
         var expanded = detail.querySelector(".img-expanded");
         var bigImg   = expanded.querySelector("img");
+    var lens = expanded.querySelector(".img-magnifier");
+    if (lens) {
+      var ZOOM = 2.5, LENS = 200;
+      bigImg.addEventListener("mousemove", function(e) {
+        if (window.innerWidth <= 700 || !bigImg.src) { lens.classList.remove("on"); return; }
+        var rect = bigImg.getBoundingClientRect();
+        var expRect = expanded.getBoundingClientRect();
+        var x = e.clientX - rect.left, y = e.clientY - rect.top;
+        lens.style.backgroundImage = 'url("' + bigImg.src + '")';
+        lens.style.backgroundSize = (rect.width * ZOOM) + "px " + (rect.height * ZOOM) + "px";
+        lens.style.backgroundPosition = (-(x * ZOOM - LENS / 2)) + "px " + (-(y * ZOOM - LENS / 2)) + "px";
+        lens.style.left = (rect.left - expRect.left + x) + "px";
+        lens.style.top = (rect.top - expRect.top + y) + "px";
+        lens.classList.add("on");
+      });
+      bigImg.addEventListener("mouseleave", function() { lens.classList.remove("on"); });
+    }
 
         work.imageUrls.forEach(function(url, idx) {
           var thumb = document.createElement("img");
