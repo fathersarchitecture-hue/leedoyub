@@ -566,6 +566,28 @@ var sorted = works.slice();
 
 
 
+      tr.querySelector("td.col-size").addEventListener("click", function(e) {
+        e.stopPropagation();
+        var td = this;
+        if (td.dataset.unit === "cm") {
+          var orig = td.dataset.cm;
+          var unit, mult;
+          if (/mm/.test(orig))         { unit = "mm"; mult = 1 / 25.4; }
+          else if (/\\bm\\b/.test(orig)) { unit = "m";  mult = 39.3701; }
+          else                         { unit = "cm"; mult = 1 / 2.54; }
+          var converted = orig
+            .replace(/[\d.]+/g, function(n) {
+              return Math.round(parseFloat(n) * mult * 10) / 10;
+            })
+            .replace(new RegExp(unit, "g"), "in");
+          td.textContent = converted;
+          td.dataset.unit = "in";
+        } else {
+          td.textContent = td.dataset.cm;
+          td.dataset.unit = "cm";
+        }
+      });
+
       tbody.appendChild(tr);
       tbody.appendChild(detail);
       var previewCloseTimer = null;
