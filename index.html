@@ -295,8 +295,8 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 @media (min-width: 701px) {
   tr.detail-row { display: table-row; }
   tr.detail-row > td { padding: 0; border-bottom: none; }
-  .detail-inner { max-height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; transition: max-height 0.8s ease, opacity 0.8s ease, padding 0.8s ease; }
-  tr.detail-row.open .detail-inner { max-height: 900px; opacity: 1; padding-top: 8px; padding-bottom: 12px; }
+  .detail-inner { height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; transition: height 0.8s ease, opacity 0.8s ease, padding 0.8s ease; }
+  tr.detail-row.open .detail-inner { height: auto; opacity: 1; padding-top: 8px; padding-bottom: 12px; }
   tr.detail-row.open > td { border-bottom: 1px solid #F4F4F4; }
 }
 </style>
@@ -435,6 +435,33 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
     });
   }
 
+function setDetailOpen(tr, detail, open) {
+  var inner = detail.querySelector(".detail-inner");
+  if (window.innerWidth <= 700 || !inner) {
+    detail.classList.toggle("open", open);
+    tr.classList.toggle("open", open);
+    return;
+  }
+  clearTimeout(detail._animTimer);
+  if (open) {
+    detail.classList.add("open");
+    tr.classList.add("open");
+    inner.style.height = "0px";
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() { inner.style.height = inner.scrollHeight + "px"; });
+    });
+    detail._animTimer = setTimeout(function() { if (detail.classList.contains("open")) inner.style.height = "auto"; }, 850);
+  } else {
+    inner.style.height = inner.scrollHeight + "px";
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        inner.style.height = "0px";
+        detail.classList.remove("open");
+        tr.classList.remove("open");
+      });
+    });
+  }
+}
 function renderTable() {
   var scrollY = window.scrollY; // 현재 스크롤 위치 저장
   updateColgroup();
@@ -511,7 +538,7 @@ var sorted = works.slice();
       var titleText = tr.querySelector(".work-title-text");
       if (titleText) titleText.addEventListener("click", function() {
         if (docTouchMoved) return;
-        if (detail.dataset.preview === "1") { delete detail.dataset.preview; tr.classList.remove("preview"); } else { detail.classList.toggle("open"); tr.classList.toggle("open", detail.classList.contains("open")); }
+        if (detail.dataset.preview === "1") { delete detail.dataset.preview; tr.classList.remove("preview"); } else { setDetailOpen(tr, detail, !detail.classList.contains("open")); }
       updateToggleAll();
         if (!detail.classList.contains("open")) {
           var exp = detail.querySelector(".img-expanded");
@@ -530,8 +557,8 @@ var sorted = works.slice();
     function closePreview() {
       if (detail.dataset.preview !== "1") return;
       delete detail.dataset.preview;
-      detail.classList.remove("open");
-      tr.classList.remove("open", "preview");
+      tr.classList.remove("preview");
+      setDetailOpen(tr, detail, false);
     }
     function scheduleClosePreview() { clearTimeout(previewCloseTimer); previewCloseTimer = setTimeout(closePreview, 150); }
     if (titleText) {
@@ -543,8 +570,8 @@ var sorted = works.slice();
         previewOpenTimer = setTimeout(function() {
           if (detail.classList.contains("open")) return;
           detail.dataset.preview = "1";
-          detail.classList.add("open");
-          tr.classList.add("open", "preview");
+          tr.classList.add("preview");
+          setDetailOpen(tr, detail, true);
         }, 150);
       });
       titleText.addEventListener("mouseleave", function() {
@@ -710,7 +737,7 @@ document.addEventListener("click", function(e) {
   if (e.target.id !== "toggle-all") return;
   var vis = allRows.filter(function(r) { return r.tr.style.display !== "none"; });
   var allOpen = vis.length > 0 && vis.every(function(r) { return r.detail.classList.contains("open"); });
-  vis.forEach(function(r) { delete r.detail.dataset.preview; r.tr.classList.remove("preview"); r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
+  vis.forEach(function(r) { delete r.detail.dataset.preview; r.tr.classList.remove("preview"); setDetailOpen(r.tr, r.detail, !allOpen); });
   updateToggleAll();
 });
   var lastMobile = isMobile();
