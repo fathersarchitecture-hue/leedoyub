@@ -4,6 +4,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <meta charset="UTF-8" />
+<script>document.documentElement.classList.add(window.innerWidth<=640?"layout-mobile":"layout-pc");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lee Doyub</title>
   <meta name="description" content="Lee Doyub is a Korean painter working in oil and acrylic. Subtractive wet-on-wet method. Based in Korea.">
@@ -117,17 +118,16 @@
 
     /* ── Works table ── */
     /* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
-  @media (min-width: 701px) {
-  #page-header { position: relative; padding-top: 16px; }
-  #search-input { position: absolute; left: calc(31.38vw + 48px); border: 1px solid #d0d0d0; top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
-  #search-input::placeholder { color: #a0a0a0; text-align: left; }
-  /* PC bio: one third of its current text width; taller is fine. */
-  #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
-  #sidebar.open { max-height: 2400px; }
-  /* PC hover: mint text only, no row background. */
-  a:hover, button:hover, .toggle-all-btn:hover, #site-name:hover, th:hover, #search-input:hover { color: #57cc99; }
-  #works-table tbody tr.work-row:hover, #works-table tbody tr.work-row:hover td, #works-table tbody tr.work-row.open:hover td, tr.work-row:hover a { color: #57cc99; background: transparent !important; }
-}
+  /* layout rules  -> html.layout-pc (manual layout toggle) */
+html.layout-pc #page-header { position: relative; padding-top: 16px; }
+html.layout-pc #search-input { position: absolute; left: calc(31.38vw + 48px); border: 1px solid #d0d0d0; top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+html.layout-pc #search-input::placeholder { color: #a0a0a0; text-align: left; }
+html.layout-pc #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
+html.layout-pc #sidebar.open { max-height: 2400px; }
+html.layout-pc a:hover, html.layout-pc button:hover, html.layout-pc .toggle-all-btn:hover, html.layout-pc #site-name:hover, html.layout-pc #search-input:hover { color: rgba(87,204,153,0.8); }
+html.layout-pc #works-table tbody tr.work-row .work-title-text:hover { color: rgba(87,204,153,0.8); }
+html.layout-pc #sb-links a:hover, html.layout-pc #sb-upcoming a:hover, html.layout-pc #sb-contact a:hover, html.layout-pc #sb-links a:hover span, html.layout-pc #sb-upcoming a:hover span { color: rgba(87,204,153,0.8); }
+
 
 
 #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
@@ -171,13 +171,11 @@
     }
 
     #works-table tbody tr.work-row {
-      cursor: pointer;
+      cursor: default;
       border-bottom: 1px solid #F4F4F4;
     }
 
-    #works-table tbody tr.work-row:hover {
-      background: #f5f5f5;
-    }
+    .work-title-text { cursor: pointer; } .work-title-text:hover { color: #57cc99; }
 
     #works-table tbody tr.work-row td {
       padding: 1px 6px;
@@ -263,37 +261,29 @@
       cursor: pointer;
     }
 
-    @media (max-width: 640px) {
-      body { margin: 4px; }
+    /* layout rules  -> html.layout-mobile (manual layout toggle) */
+html.layout-mobile body { margin: 4px; }
+html.layout-mobile #page-header { padding: 24px 0 8px; }
+html.layout-mobile #header-index-spacer { width: 24px; }
+html.layout-mobile #site-name { padding-left: 3px; }
+html.layout-mobile #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw + 24px); text-align: right; }
+html.layout-mobile #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw + 24px); }
+html.layout-mobile #sidebar { padding-left: 3vw; padding-right: 3vw; }
+html.layout-mobile #sidebar.open { max-height: 900px; }
+html.layout-mobile #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
+html.layout-mobile #works-table { width: 100%; table-layout: fixed; }
+html.layout-mobile #works-table col.col-index { width: 8% !important; }
+html.layout-mobile #works-table col.col-title { width: calc(68.17% - 37.6px) !important; }
+html.layout-mobile #works-table col.col-size { width: 23.83% !important; }
+html.layout-mobile #works-table col.col-year { width: 37.6px !important; }
+html.layout-mobile #works-table thead th, html.layout-mobile #works-table td { font-weight: normal; }
+html.layout-mobile #works-table th.col-title, html.layout-mobile #works-table td.col-title { font-weight: 600; }
+html.layout-mobile #works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
+html.layout-mobile #works-table tbody td.col-title, html.layout-mobile #works-table tbody td.col-size { white-space: normal; }
+html.layout-mobile #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
+html.layout-mobile #works-table thead th.col-title { font-weight: 600; }
+html.layout-mobile .img-expanded img { max-width: 100%; }
 
-      #page-header { padding: 24px 0 8px; }
-
-      #header-index-spacer { width: 24px; }
-
-      #site-name { padding-left: 3px; }
-      #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); text-align: right; }
-      #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); }
-
-      #sidebar { padding-left: 3vw; padding-right: 3vw; }
-      #sidebar.open { max-height: 900px; }
-
-      #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
-    #works-table { width: 100%; table-layout: fixed; } #works-table col.col-index { width: 8% !important; } #works-table col.col-title { width: calc(68.17% - 37.6px) !important; } #works-table col.col-size { width: 23.83% !important; } #works-table col.col-year { width: 37.6px !important; }
-
-      #works-table thead th,
-      #works-table td { font-weight: normal; }
-#works-table th.col-title,
-#works-table td.col-title { font-weight: 600; }
-#works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
-
-      #works-table tbody td.col-title,
-      #works-table tbody td.col-size { white-space: normal; }
-
-      #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
-      #works-table thead th.col-title { font-weight: 600; }
-
-      .img-expanded img { max-width: 100%; }
-    }
 
     #sb-contact a {
       color: #000;
@@ -322,15 +312,18 @@
       padding-right: 6px;
     }
     #works-table .toggle-all-btn { margin: 0; padding: 0; }
-    @media (max-width: 640px) {
-      #works-table { table-layout: fixed; }
-      #works-table thead th,
-      #works-table tbody tr.work-row td {
+    /* layout rules  -> html.layout-mobile (manual layout toggle) */
+html.layout-mobile #works-table { table-layout: fixed; }
+html.layout-mobile #works-table thead th, html.layout-mobile #works-table tbody tr.work-row td {
         padding-left: 4px;
         padding-right: 4px;
       }
-    }
-  </style>
+
+  html.layout-pc #search-input { display: none; }
+#layout-toggle { position: absolute; top: 13px; right: calc(1vw - 2px); background: none; border: none; padding: 0; margin: 0; cursor: pointer; line-height: 0; z-index: 5; }
+#layout-toggle img { width: 18px; height: 18px; display: block; }
+html.layout-pc #layout-toggle:hover img { opacity: 0.65; filter: drop-shadow(0 0 3px rgba(87,204,153,0.8)); }
+</style>
 </head>
 <body>
 <!-- Firebase SDKs -->
@@ -339,7 +332,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-storage-compat.js"></script>
 
 <div id="page-header">
-  <span id="header-index-spacer"></span><span id="site-name-wrap"><a id="site-name" href="#" onclick="toggleSidebar(event)">Lee Doyub</a></span><input id="search-input" type="search" placeholder="search" />
+  <span id="header-index-spacer"></span><span id="site-name-wrap"><a id="site-name" href="#" onclick="toggleSidebar(event)">Lee Doyub</a></span><input id="search-input" type="search" placeholder="search" /><button id="layout-toggle" type="button" aria-label="Toggle PC/mobile layout" title="PC / Mobile"><img src="/favicon.png" alt="" /></button>
 </div>
 
 <div id="sidebar">
@@ -418,8 +411,15 @@
 
   var colLabels = { yearRank: "<button type='button' id='toggle-all' class='toggle-all-btn' title='Open all'>＋</button>", title: "Title", medium: "Medium", size: "Size", year: "Year" };
 
+  var manualLayout = null;
+  function naturalLayout() { return window.innerWidth <= 640 ? "mobile" : "pc"; }
+  function applyLayout() {
+    var mode = manualLayout || naturalLayout();
+    document.documentElement.classList.toggle("layout-mobile", mode === "mobile");
+    document.documentElement.classList.toggle("layout-pc", mode === "pc");
+  }
   function isMobile() {
-    return window.innerWidth <= 640;
+    return document.documentElement.classList.contains("layout-mobile");
   }
 
   function updateColgroup() {
@@ -492,7 +492,7 @@ var sorted = works.slice();
       tr.className = "work-row";
       tr.innerHTML =
         '<td class="col-index">' + work.yearRank + '</td>' +
-        '<td class="col-title">' + esc(work.title) + '</td>' +
+        '<td class="col-title"><span class="work-title-text">' + esc(work.title) + '</span></td>' +
         (mobile ? '' : '<td class="col-medium">' + esc(work.medium) + '</td>') +
         '<td class="col-size" data-cm="' + esc(work.size) + '" data-unit="cm">' + esc(work.size) + '</td>' +
         '<td class="col-year">' + esc(String(work.year)) + '</td>';
@@ -539,7 +539,8 @@ var sorted = works.slice();
         });
       }
 
-      tr.addEventListener("click", function() {
+      var titleText = tr.querySelector(".work-title-text");
+      if (titleText) titleText.addEventListener("click", function() {
         if (docTouchMoved) return;
         detail.classList.toggle("open"); tr.classList.toggle("open", detail.classList.contains("open"));
       updateToggleAll();
@@ -551,27 +552,7 @@ var sorted = works.slice();
         }
       });
 
-      tr.querySelector("td.col-size").addEventListener("click", function(e) {
-        e.stopPropagation();
-        var td = this;
-        if (td.dataset.unit === "cm") {
-          var orig = td.dataset.cm;
-          var unit, mult;
-          if (/mm/.test(orig))         { unit = "mm"; mult = 1 / 25.4; }
-          else if (/\\bm\\b/.test(orig)) { unit = "m";  mult = 39.3701; }
-          else                         { unit = "cm"; mult = 1 / 2.54; }
-          var converted = orig
-            .replace(/[\d.]+/g, function(n) {
-              return Math.round(parseFloat(n) * mult * 10) / 10;
-            })
-            .replace(new RegExp(unit, "g"), "in");
-          td.textContent = converted;
-          td.dataset.unit = "in";
-        } else {
-          td.textContent = td.dataset.cm;
-          td.dataset.unit = "cm";
-        }
-      });
+
 
       tbody.appendChild(tr);
       tbody.appendChild(detail);
@@ -654,7 +635,7 @@ var sorted = works.slice();
       var linksHtml = '<p><span class="sb-label">Other links:</span><br>';
       otherLinks.forEach(function(link, i) {
         linksHtml += '- ';
-        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener"><span style="color:#000;text-decoration:underline">view</span></a><br>';
+        linksHtml += esc(link.name) + ' <a href="' + esc(link.url) + '" target="_blank" rel="noopener"><span style="text-decoration:underline">view</span></a><br>';
       });
       linksHtml += '</p>';
       document.getElementById("sb-links").innerHTML = linksHtml;
@@ -681,7 +662,7 @@ parts.push((exType ? "[" + esc(exType) + "] " : "") + "<em>" + esc(exTitle) + "<
 }
       if (item.venue)     parts.push(esc(item.venue));
 var inner = "- " + parts.join(", ");
-        if (item.link) inner += ' <a href="' + esc(item.link) + '" target="_blank" rel="noopener"><span style="color:#000;text-decoration:underline">view</span></a>';
+        if (item.link) inner += ' <a href="' + esc(item.link) + '" target="_blank" rel="noopener"><span style="text-decoration:underline">view</span></a>';
 if (item.dateRange) inner += '<br><span style="display:block;padding-left:0.61em">' + esc(String(item.dateRange).replace(/\u2014/g, '\u2013')) + "</span>";
         exHtml += inner + (item.dateRange ? "" : "<br>");
     });
@@ -733,8 +714,16 @@ document.addEventListener("click", function(e) {
   vis.forEach(function(r) { r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
   updateToggleAll();
 });
-var lastMobile = isMobile();
+var layoutToggleBtn = document.getElementById("layout-toggle");
+  if (layoutToggleBtn) layoutToggleBtn.addEventListener("click", function() {
+    manualLayout = manualLayout ? null : (naturalLayout() === "mobile" ? "pc" : "mobile");
+    applyLayout();
+    lastMobile = isMobile();
+    renderTable();
+  });
+  var lastMobile = isMobile();
 window.addEventListener("resize", function() {
+  if (!manualLayout) applyLayout();
   if (isMobile() !== lastMobile) {
     lastMobile = isMobile();
     clearTimeout(resizeTimer);
