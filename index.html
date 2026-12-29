@@ -324,6 +324,13 @@ html.layout-mobile #works-table thead th, html.layout-mobile #works-table tbody 
 #layout-toggle img { width: 18px; height: 18px; display: block; }
 html.layout-pc #layout-toggle:hover img { opacity: 0.65; filter: drop-shadow(0 0 3px rgba(87,204,153,0.8)); }
 #sb-upcoming a { color: #000; }
+body { max-width: 100%; margin-left: auto; margin-right: auto; transition: max-width 0.35s ease; }
+html.layout-forced-mobile { background: #f4f4f4; }
+html.layout-forced-mobile body { max-width: 390px; background: #fff; min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,0.08); overflow-x: hidden; }
+html.layout-forced-mobile #sidebar { padding-left: 12px; padding-right: 12px; }
+html.layout-forced-mobile #works-table-wrap { margin-left: 4px; margin-right: 4px; }
+html.layout-forced-mobile #search-input { margin-right: 28px; }
+html.layout-forced-mobile #layout-toggle { right: 2px; }
 </style>
 </head>
 <body>
@@ -418,6 +425,7 @@ html.layout-pc #layout-toggle:hover img { opacity: 0.65; filter: drop-shadow(0 0
     var mode = manualLayout || naturalLayout();
     document.documentElement.classList.toggle("layout-mobile", mode === "mobile");
     document.documentElement.classList.toggle("layout-pc", mode === "pc");
+    document.documentElement.classList.toggle("layout-forced-mobile", manualLayout === "mobile");
   }
   function isMobile() {
     return document.documentElement.classList.contains("layout-mobile");
