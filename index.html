@@ -4,7 +4,6 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <meta charset="UTF-8" />
-<script>if(window.innerWidth<=640)document.documentElement.classList.add("layout-mobile");else if(window.innerWidth>700)document.documentElement.classList.add("layout-pc");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lee Doyub</title>
   <meta name="description" content="Lee Doyub is a Korean painter working in oil and acrylic. Subtractive wet-on-wet method. Based in Korea.">
@@ -14,12 +13,11 @@
 <meta property="og:url" content="https://leedoyub.com">
 <meta property="og:type" content="website">
   <style>
-    * {
+* {
       margin: 0;
       padding: 0;
     }
-
-    body {
+body {
       font: normal 13px / 1.4em Arial, Helvetica, sans-serif;
       color: #000000;
       margin: 8px;
@@ -32,60 +30,48 @@
 
 
     }
-
-    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; background: transparent; }
-
-    a { color: #00f; }
-    a:visited { color: #551a8b; }
-
-    /* ── Sidebar inline panel ── */
-    #site-name-wrap {
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; background: transparent; }
+a { color: #00f; }
+a:visited { color: #551a8b; }
+/* ── Sidebar inline panel ── */
+#site-name-wrap {
       width: 31%;
       flex-shrink: 0;
     }
-
-    #sidebar {
+#sidebar {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
       padding-left: 3vw;
   padding-right: 3vw;
     }
-
-    #sidebar.open {
+#sidebar.open {
       max-height: 600px;
     }
-
-    #sidebar p {
+#sidebar p {
       margin-bottom: 6px;
     }
-
-    #sidebar .sb-section {
+#sidebar .sb-section {
       margin-bottom: 14px;
     }
-
-    #sidebar #sb-bio {
+#sidebar #sb-bio {
       padding-right: 5vw;
     }
-
-    #sidebar .sb-label {
+#sidebar .sb-label {
       font-weight: normal;
     }
-
-    /* ── Header ── */
-    #page-header {
+/* ── Header ── */
+#page-header {
       display: flex;
       align-items: center;
       padding: 30px 0 14px;
       margin-bottom: 2px;
     }
-
-    #header-index-spacer {
+#header-index-spacer {
       width: 50px;
       flex-shrink: 0;
     }
-
-    #site-name {
+#site-name {
       font-family: "Helvetica", Arial, sans-serif;
       font-size: 12px;
       font-weight: bold;
@@ -96,12 +82,10 @@
       padding-left: 6px;
       transition: color 0.15s ease;
     }
-
-    #site-name:hover, #site-name:active, #site-name:focus {
+#site-name:hover, #site-name:active, #site-name:focus {
       color: #000;
     }
-
-    #search-input {
+#search-input {
       font-family: Arial, Helvetica, sans-serif;
       font-size: 12px;
       border: none;
@@ -112,46 +96,41 @@
       flex-shrink: 0;
       background: #4cebc84f
     }
-    #search-input::placeholder {
+#search-input::placeholder {
   color: #a0a0a0;
 }
-
-    /* ── Works table ── */
-    /* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
-  /* layout rules  -> html.layout-pc (manual layout toggle) */
-html.layout-pc #page-header { position: relative; padding-top: 16px; }
-html.layout-pc #search-input { position: absolute; left: calc(31.38vw + 48px); border: 1px solid #d0d0d0; top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
-html.layout-pc #search-input::placeholder { color: #a0a0a0; text-align: left; }
-html.layout-pc #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
-html.layout-pc #sidebar.open { max-height: 2400px; }
-html.layout-pc a:hover, html.layout-pc button:hover, html.layout-pc .toggle-all-btn:hover, html.layout-pc #site-name:hover, html.layout-pc #search-input:hover { color: rgba(87,204,153,0.8); }
-html.layout-pc #works-table tbody tr.work-row .work-title-text:hover { color: rgba(87,204,153,0.8); }
-html.layout-pc #sb-links a:hover, html.layout-pc #sb-upcoming a:hover, html.layout-pc #sb-contact a:hover, html.layout-pc #sb-links a:hover span, html.layout-pc #sb-upcoming a:hover span { color: rgba(87,204,153,0.8); }
-
-
-
+/* ── Works table ── */
+/* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
+  @media (min-width: 701px) {
+  #page-header { position: relative; padding-top: 16px; }
+}
+@media (min-width: 701px) {
+  #search-input { position: absolute; left: calc(31.38vw + 48px); border: 1px solid #d0d0d0; top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+  #search-input::placeholder { color: #a0a0a0; text-align: left; }
+  #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
+  #sidebar.open { max-height: 2400px; }
+  a:hover, button:hover, .toggle-all-btn:hover, #site-name:hover, #search-input:hover { color: rgba(87,204,153,0.8); }
+  #works-table tbody tr.work-row .work-title-text:hover { color: rgba(87,204,153,0.8); }
+  #sb-links a:hover, #sb-upcoming a:hover, #sb-contact a:hover, #sb-links a:hover span, #sb-upcoming a:hover span { color: rgba(87,204,153,0.8); }
+}
 #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
-  #works-table {
+#works-table {
     /* Fill the 1vw-margin wrap; column ratios stay relative to this width. */
     width: 100%;
     color: #000;
       border-collapse: collapse; line-height: 1.4;
       table-layout: fixed;
     }
-
-    #works-table colgroup col.col-index  { width: 50px; }
-    #works-table colgroup col.col-title   { width: 31%; }
-    #works-table colgroup col.col-medium,
-    #works-table colgroup col.col-size   { width: auto; }
-    #works-table colgroup col.col-year   { width: 44px; }
-  #works-table th.col-year, #works-table td.col-year { text-align: left; padding-right: 0; }
-
-    #works-table thead tr {
+#works-table colgroup col.col-index { width: 50px; }
+#works-table colgroup col.col-title { width: 31%; }
+#works-table colgroup col.col-medium, #works-table colgroup col.col-size { width: auto; }
+#works-table colgroup col.col-year { width: 44px; }
+#works-table th.col-year, #works-table td.col-year { text-align: left; padding-right: 0; }
+#works-table thead tr {
       border-top: 1px solid #F4F4F4;
       border-bottom: 1px solid #F4F4F4;
     }
-
-    #works-table thead th {
+#works-table thead th {
       font-size: 11px;
       font-weight: normal;
       text-transform: uppercase;
@@ -161,176 +140,158 @@ html.layout-pc #sb-links a:hover, html.layout-pc #sb-upcoming a:hover, html.layo
       vertical-align: bottom;
       white-space: nowrap;
     }
-
 #works-table td { font-weight: normal; }
 #works-table th.col-title, #works-table td.col-title { font-weight: 600; }
-    #works-table thead th.col-index {
+#works-table thead th.col-index {
       text-align: left;
       cursor: pointer;
       user-select: none;
     }
-
-    #works-table tbody tr.work-row {
+#works-table tbody tr.work-row {
       cursor: default;
       border-bottom: 1px solid #F4F4F4;
     }
-
-    .work-title-text { cursor: pointer; } .work-title-text:hover { color: #57cc99; }
-
-    #works-table tbody tr.work-row td {
+.work-title-text { cursor: pointer; }
+.work-title-text:hover { color: #57cc99; }
+#works-table tbody tr.work-row td {
       padding: 1px 6px;
       vertical-align: top;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
-    #works-table tbody tr.work-row td.col-title,
-    #works-table tbody tr.work-row td.col-medium {
+#works-table tbody tr.work-row td.col-title, #works-table tbody tr.work-row td.col-medium {
       white-space: normal;
     }
-
-
-    #works-table tbody tr.work-row td.col-index {
+#works-table tbody tr.work-row td.col-index {
       color: #000;
       text-align: left;
     }
-
-    /* ── Detail rows ── */
-    tr.detail-row {
+/* ── Detail rows ── */
+tr.detail-row {
       display: none;
     }
-
-    tr.detail-row.open {
+tr.detail-row.open {
       display: table-row;
     }
-
-    tr.detail-row td {
+tr.detail-row td {
       padding: 8px 8px 12px 6px;
       background: #fff;
       border-bottom: 1px solid #F4F4F4;
       white-space: normal;
     }
-
-    .detail-inner {
+.detail-inner {
       max-width: 640px; margin-left: 4.5vw;
       line-height: 1.5;
     }
-
-    .detail-meta {
+.detail-meta {
       font-size: 11px;
       color: #000; font-weight: 700;
       margin-top: 5px;
     }
-
-    /* ── Thumbnail strip ── */
-    .img-thumb-strip {
+/* ── Thumbnail strip ── */
+.img-thumb-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
       margin-top: 8px;
       margin-bottom: 4px;
     }
-    .img-thumb-strip img {
+.img-thumb-strip img {
       width: 60px;
       height: 60px;
       object-fit: cover;
       display: block;
       cursor: pointer;
     }
-    .img-thumb-strip img.active { outline: 1px solid #aaa; }
-
-    /* ── Inline expanded image ── */
-    .img-expanded {
+.img-thumb-strip img.active { outline: 1px solid #aaa; }
+/* ── Inline expanded image ── */
+.img-expanded {
       display: none;
       margin-top: 8px;
     }
-    .img-expanded.open { display: block; }
-    .img-expanded img {
+.img-expanded.open { display: block; }
+.img-expanded img {
       max-width: 600px;
       display: block;
       margin: 0 auto;
     }
-    .img-expanded-caption {
+.img-expanded-caption {
       font-size: 11px;
       color: #000;
       margin-top: 5px;
     }
-
-    tr.work-row {
+tr.work-row {
       cursor: pointer;
     }
-
-    /* layout rules  -> html.layout-mobile (manual layout toggle) */
-html.layout-mobile body { margin: 4px; }
-html.layout-mobile #page-header { padding: 24px 0 8px; }
-html.layout-mobile #header-index-spacer { width: 24px; }
-html.layout-mobile #site-name { padding-left: 3px; }
-html.layout-mobile #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw + 46px); text-align: right; }
-html.layout-mobile #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw + 46px); }
-html.layout-mobile #sidebar { padding-left: 3vw; padding-right: 3vw; }
-html.layout-mobile #sidebar.open { max-height: 900px; }
-html.layout-mobile #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
-html.layout-mobile #works-table { width: 100%; table-layout: fixed; }
-html.layout-mobile #works-table col.col-index { width: 8% !important; }
-html.layout-mobile #works-table col.col-title { width: calc(68.17% - 37.6px) !important; }
-html.layout-mobile #works-table col.col-size { width: 23.83% !important; }
-html.layout-mobile #works-table col.col-year { width: 37.6px !important; }
-html.layout-mobile #works-table thead th, html.layout-mobile #works-table td { font-weight: normal; }
-html.layout-mobile #works-table th.col-title, html.layout-mobile #works-table td.col-title { font-weight: 600; }
-html.layout-mobile #works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
-html.layout-mobile #works-table tbody td.col-title, html.layout-mobile #works-table tbody td.col-size { white-space: normal; }
-html.layout-mobile #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
-html.layout-mobile #works-table thead th.col-title { font-weight: 600; }
-html.layout-mobile .img-expanded img { max-width: 100%; }
-
-
-    #sb-contact a {
+@media (max-width: 640px) {
+  body { margin: 4px; }
+  #page-header { padding: 24px 0 8px; }
+  #header-index-spacer { width: 24px; }
+  #site-name { padding-left: 3px; }
+  #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); text-align: right; }
+  #search-input { margin-left: auto; width: 32%; margin-right: calc(1vw - 4px); }
+  #sidebar { padding-left: 3vw; padding-right: 3vw; }
+  #sidebar.open { max-height: 900px; }
+  #works-table-wrap { margin-left: calc(1vw - 4px); margin-right: calc(1vw - 4px); }
+  #works-table { width: 100%; table-layout: fixed; }
+  #works-table col.col-index { width: 8% !important; }
+  #works-table col.col-title { width: calc(68.17% - 37.6px) !important; }
+  #works-table col.col-size { width: 23.83% !important; }
+  #works-table col.col-year { width: 37.6px !important; }
+  #works-table thead th, #works-table td { font-weight: normal; }
+  #works-table th.col-title, #works-table td.col-title { font-weight: 600; }
+  #works-table tbody td { padding: 1px 4px; font-size: 11px; word-break: break-word; overflow: hidden; text-overflow: ellipsis; }
+  #works-table tbody td.col-title, #works-table tbody td.col-size { white-space: normal; }
+  #works-table thead th { font-weight: normal; letter-spacing: 0.05em; }
+  #works-table thead th.col-title { font-weight: 600; }
+  .img-expanded img { max-width: 100%; }
+}
+#sb-contact a {
       color: #000;
       text-decoration: underline;
     }
-    #sb-contact a:hover {
+#sb-contact a:hover {
       text-decoration: underline;
     }
-
-    #sb-links a {
+#sb-links a {
       color: #000;
       text-decoration: none;
     }
-    #sb-links a:hover {
+#sb-links a:hover {
       text-decoration: underline;
     }
-
-  .toggle-all-btn{background:none;border:none;padding:0 1px;cursor:pointer;font-size:12px;line-height:1;color:inherit}a.ex-link,a.ex-link:link,a.ex-link:visited,a.ex-link:hover,a.ex-link:active{color:inherit;text-decoration:none} a.ex-link:hover{text-decoration:underline}.detail-desc{font-size:11px;font-weight:400;color:#000;margin-top:1em;white-space:pre-line}#works-table tbody tr.work-row.open td,#works-table tbody tr.work-row.open:hover td{background:#fff}#works-table tbody tr.work-row.open td.col-title{color:rgba(87,204,153,0.35)}*{-webkit-tap-highlight-color:transparent}a:active,button:active,tr.work-row:active{background-color:transparent}tr.work-row,tr.work-row td{-webkit-tap-highlight-color:transparent}tr.work-row:active,tr.work-row:focus,tr.work-row td:active,tr.work-row td:focus{background-color:transparent}@media (hover:none){#works-table tbody tr.work-row:hover{background-color:transparent}}
-    /* Header/body alignment: same left inset and fixed columns (PC + mobile) */
-    #works-table { table-layout: fixed; }
-    #works-table thead th,
-    #works-table tbody tr.work-row td {
+.toggle-all-btn {background:none;border:none;padding:0 1px;cursor:pointer;font-size:12px;line-height:1;color:inherit}
+a.ex-link, a.ex-link:link, a.ex-link:visited, a.ex-link:hover, a.ex-link:active {color:inherit;text-decoration:none}
+a.ex-link:hover {text-decoration:underline}
+.detail-desc {font-size:11px;font-weight:400;color:#000;margin-top:1em;white-space:pre-line}
+#works-table tbody tr.work-row.open td, #works-table tbody tr.work-row.open:hover td {background:#fff}
+#works-table tbody tr.work-row.open td.col-title {color:rgba(87,204,153,0.35)}
+* {-webkit-tap-highlight-color:transparent}
+a:active, button:active, tr.work-row:active {background-color:transparent}
+tr.work-row, tr.work-row td {-webkit-tap-highlight-color:transparent}
+tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:focus {background-color:transparent}
+@media (hover:none) {#works-table tbody tr.work-row:hover{background-color:transparent}}
+/* Header/body alignment: same left inset and fixed columns (PC + mobile) */
+#works-table { table-layout: fixed; }
+#works-table thead th, #works-table tbody tr.work-row td {
       box-sizing: border-box;
       text-align: left;
       padding-left: 6px;
       padding-right: 6px;
     }
-    #works-table .toggle-all-btn { margin: 0; padding: 0; }
-    /* layout rules  -> html.layout-mobile (manual layout toggle) */
-html.layout-mobile #works-table { table-layout: fixed; }
-html.layout-mobile #works-table thead th, html.layout-mobile #works-table tbody tr.work-row td {
-        padding-left: 4px;
-        padding-right: 4px;
-      }
-
-  html.layout-pc #search-input { display: none; }
-#layout-toggle { position: absolute; top: 2px; right: calc(1vw - 1px); background: none; border: none; padding: 0; margin: 0; cursor: pointer; line-height: 0; z-index: 5; }
-#layout-toggle img { width: 40px; height: 40px; display: block; }
-html.layout-pc #layout-toggle:hover img { opacity: 0.65; filter: drop-shadow(0 0 3px rgba(87,204,153,0.8)); }
+#works-table .toggle-all-btn { margin: 0; padding: 0; }
+@media (max-width: 640px) {
+  #works-table { table-layout: fixed; }
+  #works-table thead th, #works-table tbody tr.work-row td {
+          padding-left: 4px;
+          padding-right: 4px;
+        }
+}
+@media (min-width: 701px) {
+  #search-input { display: none; }
+}
 #sb-upcoming a { color: #000; }
-body { max-width: 100%; margin-left: auto; margin-right: auto; transition: max-width 0.35s ease; }
-html.layout-forced-mobile { background: #f4f4f4; }
-html.layout-forced-mobile body { max-width: 390px; margin-left: auto; margin-right: auto; position: relative; background: #fff; min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,0.08); overflow-x: hidden; }
-html.layout-forced-mobile #sidebar { padding-left: 12px; padding-right: 12px; }
-html.layout-forced-mobile #works-table-wrap { margin-left: 4px; margin-right: 4px; }
-html.layout-forced-mobile #search-input { margin-right: 50px; }
-html.layout-forced-mobile #layout-toggle { right: 2px; }
 </style>
 </head>
 <body>
@@ -340,7 +301,7 @@ html.layout-forced-mobile #layout-toggle { right: 2px; }
 <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-storage-compat.js"></script>
 
 <div id="page-header">
-  <span id="header-index-spacer"></span><span id="site-name-wrap"><a id="site-name" href="#" onclick="toggleSidebar(event)">Lee Doyub</a></span><input id="search-input" type="search" placeholder="search" /><button id="layout-toggle" type="button" aria-label="Toggle PC/mobile layout" title="PC / Mobile"><img src="/favicon.png" alt="" /></button>
+  <span id="header-index-spacer"></span><span id="site-name-wrap"><a id="site-name" href="#" onclick="toggleSidebar(event)">Lee Doyub</a></span><input id="search-input" type="search" placeholder="search" />
 </div>
 
 <div id="sidebar">
@@ -419,16 +380,8 @@ html.layout-forced-mobile #layout-toggle { right: 2px; }
 
   var colLabels = { yearRank: "<button type='button' id='toggle-all' class='toggle-all-btn' title='Open all'>＋</button>", title: "Title", medium: "Medium", size: "Size", year: "Year" };
 
-  var manualLayout = null;
-  function naturalLayout() { return window.innerWidth <= 640 ? "mobile" : (window.innerWidth > 700 ? "pc" : "none"); }
-  function applyLayout() {
-    var mode = manualLayout || naturalLayout();
-    document.documentElement.classList.toggle("layout-mobile", mode === "mobile");
-    document.documentElement.classList.toggle("layout-pc", mode === "pc");
-    document.documentElement.classList.toggle("layout-forced-mobile", manualLayout === "mobile");
-  }
   function isMobile() {
-    return document.documentElement.classList.contains("layout-mobile");
+    return window.innerWidth <= 640;
   }
 
   function updateColgroup() {
@@ -723,16 +676,8 @@ document.addEventListener("click", function(e) {
   vis.forEach(function(r) { r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
   updateToggleAll();
 });
-var layoutToggleBtn = document.getElementById("layout-toggle");
-  if (layoutToggleBtn) layoutToggleBtn.addEventListener("click", function() {
-    manualLayout = manualLayout ? null : (naturalLayout() === "mobile" ? "pc" : "mobile");
-    applyLayout();
-    lastMobile = isMobile();
-    renderTable();
-  });
   var lastMobile = isMobile();
 window.addEventListener("resize", function() {
-  if (!manualLayout) applyLayout();
   if (isMobile() !== lastMobile) {
     lastMobile = isMobile();
     clearTimeout(resizeTimer);
