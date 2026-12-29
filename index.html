@@ -462,6 +462,12 @@ function setDetailOpen(tr, detail, open) {
         tr.classList.remove("open");
       });
     });
+    detail._animTimer = setTimeout(function() {
+      if (detail.classList.contains("open")) return;
+      var exp = detail.querySelector(".img-expanded");
+      if (exp) exp.classList.remove("open");
+      detail.querySelectorAll(".img-thumb").forEach(function(t) { t.classList.remove("active"); });
+    }, 250);
   }
 }
 function renderTable() {
@@ -503,12 +509,9 @@ var sorted = works.slice();
           '<div class="detail-inner">' +
             
             '<div class="detail-meta">' + caption + '</div>' + (work.description ? '<div class="detail-desc">' + esc(work.description) + '</div>' : '') +
-            '<div class="img-thumb-strip"></div>' +
-          '</div>' +
-          '<div class="img-expanded">' +
+            '<div class="img-thumb-strip"></div>' + '<div class="img-expanded">' +
             '<img src="" alt="' + esc(work.title) + '" />' +
-          '</div>' +
-        '</td>';
+          '</div></div>' + '</td>';
 
       if (work.imageUrls && work.imageUrls.length) {
         var strip    = detail.querySelector(".img-thumb-strip");
