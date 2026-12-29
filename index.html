@@ -292,6 +292,13 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
   #search-input { display: none; }
 }
 #sb-upcoming a { color: #000; }
+@media (min-width: 701px) {
+  tr.detail-row { display: table-row; }
+  tr.detail-row > td { padding: 0; border-bottom: none; }
+  .detail-inner { max-height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; transition: max-height 0.8s ease, opacity 0.8s ease, padding 0.8s ease; }
+  tr.detail-row.open .detail-inner { max-height: 900px; opacity: 1; padding-top: 8px; padding-bottom: 12px; }
+  tr.detail-row.open > td { border-bottom: 1px solid #F4F4F4; }
+}
 </style>
 </head>
 <body>
@@ -519,6 +526,7 @@ var sorted = works.slice();
       tbody.appendChild(tr);
       tbody.appendChild(detail);
       var previewCloseTimer = null;
+    var previewOpenTimer = null;
     function closePreview() {
       if (detail.dataset.preview !== "1") return;
       delete detail.dataset.preview;
@@ -531,12 +539,17 @@ var sorted = works.slice();
         if (window.innerWidth <= 700) return;
         clearTimeout(previewCloseTimer);
         if (detail.classList.contains("open")) return;
-        detail.dataset.preview = "1";
-        detail.classList.add("open");
-        tr.classList.add("open", "preview");
+        clearTimeout(previewOpenTimer);
+        previewOpenTimer = setTimeout(function() {
+          if (detail.classList.contains("open")) return;
+          detail.dataset.preview = "1";
+          detail.classList.add("open");
+          tr.classList.add("open", "preview");
+        }, 150);
       });
       titleText.addEventListener("mouseleave", function() {
         if (window.innerWidth <= 700) return;
+        clearTimeout(previewOpenTimer);
         scheduleClosePreview();
       });
     }
