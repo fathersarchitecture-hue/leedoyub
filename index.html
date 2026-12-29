@@ -119,9 +119,16 @@
     /* 1vw side margins (body margin 8px); search right edge aligns with YEAR R. */
   @media (min-width: 701px) {
   #page-header { position: relative; padding-top: 16px; }
-  #search-input { position: absolute; left: calc(65.19vw + 1px); top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+  #search-input { position: absolute; left: calc(31.38vw + 48px); border: 1px solid #d0d0d0; top: 16px; width: 62px; height: 17px; box-sizing: border-box; margin: 0; padding: 0 3px; background-color: #ffffff; text-align: left; font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
   #search-input::placeholder { color: #a0a0a0; text-align: left; }
+  /* PC bio: one third of its current text width; taller is fine. */
+  #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
+  #sidebar.open { max-height: 2400px; }
+  /* PC hover: mint text only, no row background. */
+  a:hover, button:hover, .toggle-all-btn:hover, #site-name:hover, th:hover, #search-input:hover { color: #57cc99; }
+  tr.work-row:hover td, tr.work-row.open:hover td, tr.work-row:hover a { color: #57cc99; background: transparent; }
 }
+
 
 #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
   #works-table {
