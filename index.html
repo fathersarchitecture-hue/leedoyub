@@ -321,6 +321,14 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 #site-name:focus { outline: none; }
 #site-name:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y79DDP3N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6Y79DDP3N9');
+</script>
 </head>
 <body>
 <!-- Firebase SDKs -->
@@ -366,7 +374,8 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
     projectId: "leedoyub-7224c",
     storageBucket: "leedoyub-7224c.firebasestorage.app",
     messagingSenderId: "49544284283",
-    appId: "1:49544284283:web:7961d405632e375e7fbade"
+    appId: "1:49544284283:web:7961d405632e375e7fbade",
+    measurementId: "G-6Y79DDP3N9"
   };
   firebase.initializeApp(firebaseConfig);
   var db = firebase.firestore();
