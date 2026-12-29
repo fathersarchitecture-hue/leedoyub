@@ -527,7 +527,7 @@ var sorted = works.slice();
               expanded.classList.remove("open");
             } else {
               bigImg.src = fullUrl;
-              expanded.classList.add("open");
+              expanded.classList.add("open"); delete detail.dataset.preview; tr.classList.remove("preview"); clearTimeout(previewCloseTimer); clearTimeout(previewOpenTimer);
               thumb.classList.add("active");
             }
           });
@@ -555,6 +555,7 @@ var sorted = works.slice();
       var previewCloseTimer = null;
     var previewOpenTimer = null;
     function closePreview() {
+      if (document.querySelector(".img-expanded.open")) return;
       if (detail.dataset.preview !== "1") return;
       delete detail.dataset.preview;
       tr.classList.remove("preview");
@@ -564,6 +565,7 @@ var sorted = works.slice();
     if (titleText) {
       titleText.addEventListener("mouseenter", function() {
         if (window.innerWidth <= 700) return;
+        if (document.querySelector(".img-expanded.open")) return;
         clearTimeout(previewCloseTimer);
         if (detail.classList.contains("open")) return;
         clearTimeout(previewOpenTimer);
