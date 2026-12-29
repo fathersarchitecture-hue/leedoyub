@@ -181,10 +181,13 @@ tr.detail-row td {
       white-space: normal;
     }
 .detail-inner {
-      max-width: 640px; margin-left: 4.5vw;
+      max-width: none;
+    margin-left: 0;
       line-height: 1.5;
     }
 .detail-meta {
+    max-width: 640px;
+    margin-left: 4.5vw;
       font-size: 11px;
       color: #000; font-weight: 700;
       margin-top: 5px;
@@ -192,6 +195,9 @@ tr.detail-row td {
 /* ── Thumbnail strip ── */
 .img-thumb-strip {
       display: flex;
+    margin-left: calc(4.5vw - 2px);
+    padding-left: 2px;
+    box-sizing: border-box;
       flex-wrap: wrap;
       gap: 4px;
       margin-top: 8px;
@@ -200,7 +206,7 @@ tr.detail-row td {
 .img-thumb-strip img {
       width: 60px;
       height: 60px;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       cursor: pointer;
     }
@@ -208,15 +214,20 @@ tr.detail-row td {
 /* ── Inline expanded image ── */
 .img-expanded {
       display: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
       margin-top: 8px;
     }
 .img-expanded.open { display: block; }
 .img-expanded img {
-      max-width: 600px;
+      max-width: min(600px, 100%);
+    height: auto;
       display: block;
       margin: 0 auto;
     }
 .img-expanded-caption {
+    text-align: center;
       font-size: 11px;
       color: #000;
       margin-top: 5px;
