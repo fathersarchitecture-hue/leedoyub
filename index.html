@@ -504,7 +504,7 @@ var sorted = works.slice();
       var titleText = tr.querySelector(".work-title-text");
       if (titleText) titleText.addEventListener("click", function() {
         if (docTouchMoved) return;
-        detail.classList.toggle("open"); tr.classList.toggle("open", detail.classList.contains("open"));
+        if (detail.dataset.preview === "1") { delete detail.dataset.preview; tr.classList.remove("preview"); } else { detail.classList.toggle("open"); tr.classList.toggle("open", detail.classList.contains("open")); }
       updateToggleAll();
         if (!detail.classList.contains("open")) {
           var exp = detail.querySelector(".img-expanded");
@@ -518,7 +518,31 @@ var sorted = works.slice();
 
       tbody.appendChild(tr);
       tbody.appendChild(detail);
-      allRows.push({ work: work, tr: tr, detail: detail });
+      var previewCloseTimer = null;
+    function closePreview() {
+      if (detail.dataset.preview !== "1") return;
+      delete detail.dataset.preview;
+      detail.classList.remove("open");
+      tr.classList.remove("open", "preview");
+    }
+    function scheduleClosePreview() { clearTimeout(previewCloseTimer); previewCloseTimer = setTimeout(closePreview, 150); }
+    if (titleText) {
+      titleText.addEventListener("mouseenter", function() {
+        if (window.innerWidth <= 700) return;
+        clearTimeout(previewCloseTimer);
+        if (detail.classList.contains("open")) return;
+        detail.dataset.preview = "1";
+        detail.classList.add("open");
+        tr.classList.add("open", "preview");
+      });
+      titleText.addEventListener("mouseleave", function() {
+        if (window.innerWidth <= 700) return;
+        scheduleClosePreview();
+      });
+    }
+    detail.addEventListener("mouseenter", function() { if (window.innerWidth > 700) clearTimeout(previewCloseTimer); });
+    detail.addEventListener("mouseleave", function() { if (window.innerWidth > 700) scheduleClosePreview(); });
+    allRows.push({ work: work, tr: tr, detail: detail });
     });
   allRows.forEach(function(r) { if (openWorks.indexOf(r.work) !== -1) { r.tr.classList.add("open"); r.detail.classList.add("open"); } });
   }
@@ -673,7 +697,7 @@ document.addEventListener("click", function(e) {
   if (e.target.id !== "toggle-all") return;
   var vis = allRows.filter(function(r) { return r.tr.style.display !== "none"; });
   var allOpen = vis.length > 0 && vis.every(function(r) { return r.detail.classList.contains("open"); });
-  vis.forEach(function(r) { r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
+  vis.forEach(function(r) { delete r.detail.dataset.preview; r.tr.classList.remove("preview"); r.tr.classList.toggle("open", !allOpen); r.detail.classList.toggle("open", !allOpen); });
   updateToggleAll();
 });
   var lastMobile = isMobile();
