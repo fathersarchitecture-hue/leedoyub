@@ -832,20 +832,24 @@ window.addEventListener("resize", function() {
       if (!AudioCtx) return;
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
+      // John Cage style chance: sometimes silence is the sound (15%).
+      if (Math.random() < 0.15) return;
       var t = clickAudioCtx.currentTime;
+      // Chance pitch: a random semitone between -4 and +5 around 215Hz.
+      var startFreq = 215 * Math.pow(2, (Math.floor(Math.random() * 10) - 4) / 12);
       // Short muffled rubber "thock" with a spoonful of cheer: a slightly higher
       // sine pitch-drop through a lowpass filter. No noise burst, so no sharp/plosive
       var osc = clickAudioCtx.createOscillator();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(215, t);
-      osc.frequency.exponentialRampToValueAtTime(95, t + 0.04);
+      osc.frequency.setValueAtTime(startFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.44, t + 0.04);
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = 650;
+      filter.frequency.value = 650 * startFreq / 215;
       filter.Q.value = 0.5;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.42, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.004);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
       osc.connect(filter);
       filter.connect(gain);
