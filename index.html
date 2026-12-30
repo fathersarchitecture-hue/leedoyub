@@ -938,9 +938,9 @@ window.addEventListener("resize", function() {
       var bioEl = document.getElementById("sb-bio");
       var nameRect = nameEl ? nameEl.getBoundingClientRect() : rect;
       var bioRect = bioEl ? bioEl.getBoundingClientRect() : rect;
-      // The gap between "Lee Doyub" and the bio text.
-      var gapX = nameRect.right + 40;
-      var gapY = (nameRect.bottom + bioRect.top) / 2;
+      // Exit point above "Lee Doyub", off the top-left of the screen.
+      var exitAboveX = nameRect.left - rect.width - 60;
+      var exitAboveY = nameRect.top - rect.height - 140;
       var clone = mouseImg.cloneNode(true);
       clone.removeAttribute("id");
       // Place the clone exactly over the original (and hidden for the first
@@ -949,7 +949,7 @@ window.addEventListener("resize", function() {
       document.body.appendChild(clone);
       mouseImg.style.visibility = "hidden";
       var startX = rect.left, startY = rect.top;
-      var exitX = -rect.width - 80, exitY = -rect.height - 120;
+      var exitX = Math.min(exitAboveX, -rect.width - 40), exitY = Math.min(exitAboveY, -rect.height - 80);
       var spin = mouseRotation;
       var startTime = null;
       function bezier(a, b, c, t) { var u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
@@ -958,18 +958,13 @@ window.addEventListener("resize", function() {
         // One smooth parabola into space: 2.6s, gently accelerating away.
         var rawT = Math.min((ts - startTime) / 2600, 1);
         var t = Math.pow(rawT, 1.35);
-        var x, y;
-        if (t < 0.55) {
-          // Parabola from its perch up through the gap.
-          var u = t / 0.55;
-          x = bezier(startX, (startX + gapX) / 2, gapX, u);
-          y = bezier(startY, Math.min(startY, gapY) - 190, gapY, u);
-        } else {
-          // Then onward, off the top-left of the screen.
-          var v = (t - 0.55) / 0.45;
-          x = bezier(gapX, gapX - 160, exitX, v);
-          y = bezier(gapY, gapY - 170, exitY, v);
-        }
+        // One diagonal parabola from bottom-right to top-left, like the red arrow:
+        // the control point sits high so the arc rises steadily and leaves
+        // above "Lee Doyub" without dipping back down.
+        var ctrlX = startX + (exitX - startX) * 0.45;
+        var ctrlY = Math.min(startY, nameRect.top) - 260;
+        var x = bezier(startX, ctrlX, exitX, t);
+        var y = bezier(startY, ctrlY, exitY, t);
         spin += 2.2; // slow tumble, not a fast spin
         var scale = 1 - t * 0.55; // shrinking into the distance
         var opacity = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
