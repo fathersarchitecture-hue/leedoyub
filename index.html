@@ -291,7 +291,8 @@ tr.work-row, tr.work-row td {-webkit-tap-highlight-color:transparent}
 tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:focus {background-color:transparent}
 #sb-links-wrap{display:flex;align-items:flex-start;gap:24px}
 #sb-links{flex:1 1 auto;min-width:0}
-#mouse-spin{flex:0 0 auto;width:64px;max-width:20%;height:auto;cursor:pointer;transition:transform 0.9s ease;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#mouse-spin{flex:0 0 auto;width:64px;max-width:20%;height:auto;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (max-width:640px){#mouse-spin{width:43px;margin-left:auto}}
 @media (hover:none) {#works-table tbody tr.work-row:hover{background-color:transparent}}
 @media (hover:none){#site-name:active,#sb-links a:active,#sb-contact a:active,#sb-upcoming a:active,#sb-links a:active span,#sb-upcoming a:active span{color:rgba(87,204,153,0.8)}#site-name,#sb-links a,#sb-contact a,#sb-upcoming a{-webkit-tap-highlight-color:transparent}}
 /* Header/body alignment: same left inset and fixed columns (PC + mobile) */
@@ -892,15 +893,50 @@ window.addEventListener("resize", function() {
     }
     return false;
   }
-  var mouseRotation = 0;
   var mouseImg = document.getElementById("mouse-spin");
   if (mouseImg) {
     mouseImg.addEventListener("contextmenu", function(e) { e.preventDefault(); });
     mouseImg.addEventListener("dragstart", function(e) { e.preventDefault(); });
-    mouseImg.addEventListener("click", function() {
-      mouseRotation += 360;
+    var mouseRotation = 0;      // degrees
+    var mouseVelocity = 0;      // degrees per frame
+    var mouseHolding = false;
+    var mouseRaf = null;
+    function mouseStep() {
+      if (mouseHolding) {
+        // Holding keeps winding it up.
+        mouseVelocity = Math.min(mouseVelocity + 0.55, 26);
+      } else {
+        // Gravity torque: pulls the mouse back toward upright, like a pendulum,
+        // so the spin does not stop dead but swings and settles.
+        mouseVelocity += Math.sin(mouseRotation * Math.PI / 180) * -0.14;
+        mouseVelocity *= 0.988; // friction
+      }
+      mouseRotation += mouseVelocity;
       mouseImg.style.transform = "rotate(" + mouseRotation + "deg)";
+      var settled = !mouseHolding && Math.abs(mouseVelocity) < 0.02 &&
+        Math.abs(Math.sin(mouseRotation * Math.PI / 180)) < 0.01;
+      if (settled) {
+        mouseRotation = Math.round(mouseRotation / 360) * 360;
+        mouseImg.style.transform = "rotate(" + mouseRotation + "deg)";
+        mouseVelocity = 0;
+        mouseRaf = null;
+        return;
+      }
+      mouseRaf = requestAnimationFrame(mouseStep);
+    }
+    function mouseKick() {
+      if (!mouseRaf) mouseRaf = requestAnimationFrame(mouseStep);
+    }
+    mouseImg.addEventListener("pointerdown", function(e) {
+      e.preventDefault();
+      mouseHolding = true;
+      mouseVelocity += 7; // a tap gives it a flick; holding keeps winding
+      mouseKick();
     });
+    function mouseRelease() { mouseHolding = false; mouseKick(); }
+    mouseImg.addEventListener("pointerup", mouseRelease);
+    mouseImg.addEventListener("pointerleave", mouseRelease);
+    mouseImg.addEventListener("pointercancel", mouseRelease);
   }
   document.addEventListener("click", function(e) {
     if ((window.matchMedia && window.matchMedia("(pointer: coarse)").matches && isClickable(e.target)) || (e.target && e.target.id === "mouse-spin")) {
