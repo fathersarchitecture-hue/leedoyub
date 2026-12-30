@@ -822,12 +822,42 @@ window.addEventListener("resize", function() {
     resizeTimer = setTimeout(renderTable, 150);
   }
 });
-  // Weak haptic feedback on every click/tap on mobile (touch) devices.
+  // Soft keyboard-like click sound on every click/tap on mobile (touch) devices.
+  // Synthesized with Web Audio (short filtered noise burst), so no audio file is needed.
   // Capture phase so it fires even if a click handler stops propagation.
-  // Note: iOS Safari does not support the Vibration API, so it is a no-op there.
+  var clickAudioCtx = null;
+  function playClickSound() {
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
+      if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
+      var t = clickAudioCtx.currentTime;
+      var duration = 0.035;
+      var buffer = clickAudioCtx.createBuffer(1, Math.ceil(clickAudioCtx.sampleRate * duration), clickAudioCtx.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.5);
+      }
+      var source = clickAudioCtx.createBufferSource();
+      source.buffer = buffer;
+      var filter = clickAudioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 2200;
+      filter.Q.value = 0.8;
+      var gain = clickAudioCtx.createGain();
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(clickAudioCtx.destination);
+      source.start(t);
+      source.stop(t + duration);
+    } catch (e) {}
+  }
   document.addEventListener("click", function() {
-    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && navigator.vibrate) {
-      navigator.vibrate(10);
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+      playClickSound();
     }
   }, { capture: true, passive: true });
 </script>
