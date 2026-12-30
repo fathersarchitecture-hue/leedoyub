@@ -841,14 +841,14 @@ window.addEventListener("resize", function() {
       var t = clickAudioCtx.currentTime;
       // Pitch die: -3 to +2 semitones around 235Hz (about 198-264Hz).
       var startFreq = 235 * Math.pow(2, (diePitch - 4) / 12);
-      // Length die: 36ms to 51ms in 3ms steps - shorter, less heavy.
-      var duration = 0.036 + (dieLength - 1) * 0.003;
+      // Length die: 24ms to 36ms in 2.4ms steps - short hit-and-run.
+      var duration = 0.024 + (dieLength - 1) * 0.0024;
       // Short muffled rubber "thock" with a spoonful of cheer: a slightly higher
       // sine pitch-drop through a lowpass filter. No noise burst, so no sharp/plosive
       var osc = clickAudioCtx.createOscillator();
       osc.type = "sine";
       osc.frequency.setValueAtTime(startFreq, t);
-      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.55, t + duration * 0.72);
+      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.55, t + duration * 0.6);
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
       // Texture die: lowpass cutoff x0.78-1.23 and Q 0.4-0.8 - duller to slightly brighter,
@@ -857,8 +857,8 @@ window.addEventListener("resize", function() {
       filter.Q.value = 0.4 + (dieTexture - 1) * 0.08;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      // Texture die also softens/sharpens the attack a touch: 2ms to 5ms.
-      gain.gain.exponentialRampToValueAtTime(0.2, t + 0.002 + (dieTexture - 1) * 0.0006);
+      // Texture die also softens/sharpens the attack a touch: 1.5ms to 4ms.
+      gain.gain.exponentialRampToValueAtTime(0.19, t + 0.0015 + (dieTexture - 1) * 0.0005);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       osc.connect(filter);
       filter.connect(gain);
@@ -867,7 +867,7 @@ window.addEventListener("resize", function() {
       osc.stop(t + duration);
       // A whisper of iPhone-keyboard click on top of the soft thock:
       // a very short, quiet highpassed noise tick, kept well under the thock.
-      var tickDuration = duration * 0.45;
+      var tickDuration = duration * 0.35;
       var tickBuffer = clickAudioCtx.createBuffer(1, Math.ceil(clickAudioCtx.sampleRate * tickDuration), clickAudioCtx.sampleRate);
       var tickData = tickBuffer.getChannelData(0);
       for (var i = 0; i < tickData.length; i++) {
