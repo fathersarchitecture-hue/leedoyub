@@ -840,15 +840,15 @@ window.addEventListener("resize", function() {
       var dieSilence = 1 + Math.floor(Math.random() * 6);
       var dieTexture = 1 + Math.floor(Math.random() * 6);
       if (dieSilence === 6) return; // silence is part of the piece
-      // Time bracket: the tone may begin anywhere within 0-450ms.
-      var t = clickAudioCtx.currentTime + Math.random() * 0.45;
+      // Time bracket, kept tight so it answers the tap: begins within 0-50ms.
+      var t = clickAudioCtx.currentTime + Math.random() * 0.05;
       // Low resonance: pitch die plus chance gives -7 to +7 semitones around 110Hz (about 73-165Hz),
       // with a further random detune of up to a quarter tone.
       var freq = 110 * Math.pow(2, ((diePitch - 3.5) * 2.4 + (Math.random() * 2 - 1) * 0.5) / 12);
       // Length die plus chance: the resonance lasts 0.5s to 3.2s, fading slowly.
       var duration = 0.5 + (dieLength - 1) * 0.35 + Math.random() * 0.95;
-      // Texture die plus chance: swell-in of 30-450ms, like a bowed string entering.
-      var attack = 0.03 + (dieTexture - 1) * 0.05 + Math.random() * 0.17;
+      // Texture die plus chance: quick swell-in of 10-110ms, so the resonance speaks at once.
+      var attack = 0.01 + (dieTexture - 1) * 0.012 + Math.random() * 0.04;
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
       filter.frequency.value = 320 * (0.55 + (dieTexture - 1) * 0.16 + Math.random() * 0.25);
