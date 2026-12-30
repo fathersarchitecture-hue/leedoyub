@@ -900,6 +900,8 @@ window.addEventListener("resize", function() {
     var mouseRotation = 0;      // degrees
     var mouseVelocity = 0;      // degrees per frame
     var mouseHolding = false;
+    var mouseTotalTurns = 0; // accumulated degrees spun
+    var mouseFlown = false;
     var mouseRaf = null;
     function mouseStep() {
       if (mouseHolding) {
@@ -912,6 +914,8 @@ window.addEventListener("resize", function() {
         mouseVelocity *= 0.988; // friction
       }
       mouseRotation += mouseVelocity;
+      mouseTotalTurns += Math.abs(mouseVelocity);
+      if (!mouseFlown && mouseTotalTurns >= 360 * 30) { mouseFlyAway(); return; }
       mouseImg.style.transform = "rotate(" + mouseRotation + "deg)";
       var settled = !mouseHolding && Math.abs(mouseVelocity) < 0.02 &&
         Math.abs(Math.sin(mouseRotation * Math.PI / 180)) < 0.01;
@@ -923,6 +927,54 @@ window.addEventListener("resize", function() {
         return;
       }
       mouseRaf = requestAnimationFrame(mouseStep);
+    }
+    function mouseFlyAway() {
+      mouseFlown = true;
+      mouseHolding = false;
+      if (mouseRaf) cancelAnimationFrame(mouseRaf);
+      mouseRaf = null;
+      var rect = mouseImg.getBoundingClientRect();
+      var nameEl = document.getElementById("site-name");
+      var bioEl = document.getElementById("sb-bio");
+      var nameRect = nameEl ? nameEl.getBoundingClientRect() : rect;
+      var bioRect = bioEl ? bioEl.getBoundingClientRect() : rect;
+      // The gap between "Lee Doyub" and the bio text.
+      var gapX = nameRect.right + 40;
+      var gapY = (nameRect.bottom + bioRect.top) / 2;
+      var clone = mouseImg.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.style.cssText = "position:fixed;left:0;top:0;margin:0;width:" + rect.width + "px;height:auto;z-index:9999;pointer-events:none;";
+      document.body.appendChild(clone);
+      mouseImg.style.visibility = "hidden";
+      var startX = rect.left, startY = rect.top;
+      var exitX = -rect.width - 80, exitY = -rect.height - 120;
+      var spin = mouseRotation;
+      var startTime = null;
+      function bezier(a, b, c, t) { var u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
+      function flyStep(ts) {
+        if (!startTime) startTime = ts;
+        var t = Math.min((ts - startTime) / 1700, 1);
+        var x, y;
+        if (t < 0.55) {
+          // Parabola from its perch up through the gap.
+          var u = t / 0.55;
+          x = bezier(startX, (startX + gapX) / 2, gapX, u);
+          y = bezier(startY, Math.min(startY, gapY) - 190, gapY, u);
+        } else {
+          // Then onward, off the top-left of the screen.
+          var v = (t - 0.55) / 0.45;
+          x = bezier(gapX, gapX - 160, exitX, v);
+          y = bezier(gapY, gapY - 170, exitY, v);
+        }
+        spin += 14;
+        var scale = 1 - t * 0.35;
+        var opacity = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+        clone.style.transform = "translate(" + x + "px," + y + "px) rotate(" + spin + "deg) scale(" + scale + ")";
+        clone.style.opacity = opacity;
+        if (t < 1) { requestAnimationFrame(flyStep); }
+        else { clone.remove(); mouseImg.style.display = "none"; }
+      }
+      requestAnimationFrame(flyStep);
     }
     function mouseKick() {
       if (!mouseRaf) mouseRaf = requestAnimationFrame(mouseStep);
