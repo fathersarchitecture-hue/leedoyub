@@ -822,7 +822,7 @@ window.addEventListener("resize", function() {
     resizeTimer = setTimeout(renderTable, 150);
   }
 });
-  // Soft muffled "thock" click sound, only on clickable elements, on mobile (touch) devices.
+  // Quiet low resonance after John Cage Seven2, only on clickable elements, on mobile.
   // Synthesized with Web Audio, so no audio file is needed.
   // Capture phase so it fires even if a click handler stops propagation.
   var clickAudioCtx = null;
@@ -832,61 +832,51 @@ window.addEventListener("resize", function() {
       if (!AudioCtx) return;
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
-      // Four dice decide by chance - ranges kept narrow so it never sounds clownish.
-      var diePitch = 1 + Math.floor(Math.random() * 6);   // pitch
-      var dieLength = 1 + Math.floor(Math.random() * 6);  // length
-      var dieSilence = 1 + Math.floor(Math.random() * 6); // silence
-      var dieTexture = 1 + Math.floor(Math.random() * 6); // texture
-      if (dieSilence === 6) return; // a six means silence is the sound
-      var t = clickAudioCtx.currentTime;
-      // Pitch die: -3 to +2 semitones around 235Hz (about 198-264Hz).
-      var startFreq = 235 * Math.pow(2, (diePitch - 4) / 12);
-      // Length die: 24ms to 36ms in 2.4ms steps - short hit-and-run.
-      var duration = 0.024 + (dieLength - 1) * 0.0024;
-      // Short muffled rubber "thock" with a spoonful of cheer: a slightly higher
-      // sine pitch-drop through a lowpass filter. No noise burst, so no sharp/plosive
-      var osc = clickAudioCtx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(startFreq, t);
-      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.55, t + duration * 0.6);
+      // After John Cage's Seven2: low sustained tones placed by chance
+      // inside a flexible time bracket, surrounded by silence.
+      // Four dice still decide, in narrow ranges.
+      var diePitch = 1 + Math.floor(Math.random() * 6);
+      var dieLength = 1 + Math.floor(Math.random() * 6);
+      var dieSilence = 1 + Math.floor(Math.random() * 6);
+      var dieTexture = 1 + Math.floor(Math.random() * 6);
+      if (dieSilence === 6) return; // silence is part of the piece
+      // Time bracket: the tone may begin anywhere within 0-180ms.
+      var t = clickAudioCtx.currentTime + Math.random() * 0.18;
+      // Low resonance: pitch die gives -3 to +2 semitones around 110Hz (about 92-123Hz).
+      var freq = 110 * Math.pow(2, (diePitch - 4) / 12);
+      // Length die: the resonance lasts 0.9s to 2.15s, fading slowly.
+      var duration = 0.9 + (dieLength - 1) * 0.25;
+      // Texture die: slow swell-in of 60-210ms, like a bowed string entering.
+      var attack = 0.06 + (dieTexture - 1) * 0.03;
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      // Texture die: lowpass cutoff x0.78-1.23 and Q 0.4-0.8 - duller to slightly brighter,
-      // always within the same muffled rubber family.
-      filter.frequency.value = 750 * startFreq / 235 * (0.78 + (dieTexture - 1) * 0.09);
-      filter.Q.value = 0.4 + (dieTexture - 1) * 0.08;
+      filter.frequency.value = 320 * (0.8 + (dieTexture - 1) * 0.08);
+      filter.Q.value = 0.4;
+      filter.connect(clickAudioCtx.destination);
+      // Fundamental, kept very quiet (peak 0.055).
+      var osc = clickAudioCtx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      // Texture die also softens/sharpens the attack a touch: 1.5ms to 4ms.
-      gain.gain.exponentialRampToValueAtTime(0.1, t + 0.0015 + (dieTexture - 1) * 0.0005); // quiet, like volume step 4 at most
+      gain.gain.exponentialRampToValueAtTime(0.055, t + attack);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(clickAudioCtx.destination);
+      osc.connect(gain);
+      gain.connect(filter);
       osc.start(t);
       osc.stop(t + duration);
-      // A whisper of iPhone-keyboard click on top of the soft thock:
-      // a very short, quiet highpassed noise tick, kept well under the thock.
-      var tickDuration = duration * 0.35;
-      var tickBuffer = clickAudioCtx.createBuffer(1, Math.ceil(clickAudioCtx.sampleRate * tickDuration), clickAudioCtx.sampleRate);
-      var tickData = tickBuffer.getChannelData(0);
-      for (var i = 0; i < tickData.length; i++) {
-        tickData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / tickData.length, 3);
-      }
-      var tick = clickAudioCtx.createBufferSource();
-      tick.buffer = tickBuffer;
-      var tickFilter = clickAudioCtx.createBiquadFilter();
-      tickFilter.type = "bandpass";
-      tickFilter.frequency.value = 2800 * (0.85 + (dieTexture - 1) * 0.06);
-      tickFilter.Q.value = 0.7;
-      var tickGain = clickAudioCtx.createGain();
-      tickGain.gain.setValueAtTime(0.025, t);
-      tickGain.gain.exponentialRampToValueAtTime(0.0001, t + tickDuration);
-      tick.connect(tickFilter);
-      tickFilter.connect(tickGain);
-      tickGain.connect(clickAudioCtx.destination);
-      tick.start(t);
-      tick.stop(t + tickDuration);
+      // A faint octave partial above it, quieter still, for a hollow resonance.
+      var partial = clickAudioCtx.createOscillator();
+      partial.type = "sine";
+      partial.frequency.value = freq * 2;
+      var partialGain = clickAudioCtx.createGain();
+      partialGain.gain.setValueAtTime(0.0001, t);
+      partialGain.gain.exponentialRampToValueAtTime(0.016, t + attack * 1.4);
+      partialGain.gain.exponentialRampToValueAtTime(0.0001, t + duration * 0.7);
+      partial.connect(partialGain);
+      partialGain.connect(filter);
+      partial.start(t);
+      partial.stop(t + duration * 0.7);
     } catch (e) {}
   }
   function isClickable(el) {
