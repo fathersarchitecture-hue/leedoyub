@@ -291,7 +291,7 @@ tr.work-row, tr.work-row td {-webkit-tap-highlight-color:transparent}
 tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:focus {background-color:transparent}
 #sb-bio-wrap{position:relative}
 #mouse-spin{position:absolute;left:calc((100% - 5vw) / 3 - 24px);bottom:-10px;width:64px;max-width:20%;height:auto;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-@media (max-width:640px){#mouse-spin{width:41px;left:auto;right:-6px;bottom:-14px}}
+@media (max-width:640px){#mouse-spin{width:39px;left:auto;right:-6px;bottom:-14px}}
 @media (hover:none) {#works-table tbody tr.work-row:hover{background-color:transparent}}
 @media (hover:none){#site-name:active,#sb-links a:active,#sb-contact a:active,#sb-upcoming a:active,#sb-links a:active span,#sb-upcoming a:active span{color:rgba(87,204,153,0.8)}#site-name,#sb-links a,#sb-contact a,#sb-upcoming a{-webkit-tap-highlight-color:transparent}}
 /* Header/body alignment: same left inset and fixed columns (PC + mobile) */
@@ -938,8 +938,8 @@ window.addEventListener("resize", function() {
       var nameRect = nameEl ? nameEl.getBoundingClientRect() : rect;
       var bioRect = bioEl ? bioEl.getBoundingClientRect() : rect;
       // Exit point above "Lee Doyub", off the top-left of the screen.
-      var exitAboveX = nameRect.left - rect.width - 60;
-      var exitAboveY = nameRect.top - rect.height - 140;
+      var exitX = nameRect.left + nameRect.width / 2 - rect.width / 2;
+      var exitY = nameRect.top + nameRect.height / 2 - rect.height / 2;
       var clone = mouseImg.cloneNode(true);
       clone.removeAttribute("id");
       // Place the clone exactly over the original (and hidden for the first
@@ -948,7 +948,6 @@ window.addEventListener("resize", function() {
       document.body.appendChild(clone);
       mouseImg.style.visibility = "hidden";
       var startX = rect.left, startY = rect.top;
-      var exitX = Math.min(exitAboveX, -rect.width - 40), exitY = Math.min(exitAboveY, -rect.height - 80);
       var spin = mouseRotation;
       var startTime = null;
       function bezier(a, b, c, t) { var u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
@@ -961,7 +960,7 @@ window.addEventListener("resize", function() {
         // the control point sits high so the arc rises steadily and leaves
         // above "Lee Doyub" without dipping back down.
         var ctrlX = startX + (exitX - startX) * 0.32;
-        var ctrlY = Math.min(startY, nameRect.top) - 340;
+        var ctrlY = (startY + exitY) / 2 - 60;
         var x = bezier(startX, ctrlX, exitX, t);
         var y = bezier(startY, ctrlY, exitY, t);
         spin += 2.2; // slow tumble, not a fast spin
