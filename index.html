@@ -938,7 +938,7 @@ window.addEventListener("resize", function() {
       var nameRect = nameEl ? nameEl.getBoundingClientRect() : rect;
       var bioRect = bioEl ? bioEl.getBoundingClientRect() : rect;
       // Exit point above "Lee Doyub", off the top-left of the screen.
-      var exitX = nameRect.left + nameRect.width / 2 - rect.width / 2;
+      var exitX = nameRect.left + 6 - rect.width / 2;
       var exitY = nameRect.top + nameRect.height / 2 - rect.height / 2;
       var clone = mouseImg.cloneNode(true);
       clone.removeAttribute("id");
