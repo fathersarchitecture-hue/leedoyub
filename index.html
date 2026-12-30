@@ -886,7 +886,7 @@ window.addEventListener("resize", function() {
   function isClickable(el) {
     while (el && el !== document.body) {
       if (el.disabled) return false;
-      if (el.matches && el.matches('a, button, input, select, textarea, label, summary, [role="button"], [onclick]')) return true;
+      if (el.matches && el.matches('a, button, input, select, textarea, label, summary, [role="button"], [onclick], #mouse-spin')) return true;
       if (window.getComputedStyle && window.getComputedStyle(el).cursor === "pointer") return true;
       el = el.parentElement;
     }
@@ -903,7 +903,7 @@ window.addEventListener("resize", function() {
     });
   }
   document.addEventListener("click", function(e) {
-    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && isClickable(e.target)) {
+    if ((window.matchMedia && window.matchMedia("(pointer: coarse)").matches && isClickable(e.target)) || (e.target && e.target.id === "mouse-spin")) {
       playClickSound();
     }
   }, { capture: true, passive: true });
