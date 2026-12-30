@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/jpeg" href="/mouse.jpg">
-  <link rel="apple-touch-icon" href="/mouse.jpg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lee Doyub</title>
@@ -291,7 +291,7 @@ tr.work-row, tr.work-row td {-webkit-tap-highlight-color:transparent}
 tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:focus {background-color:transparent}
 #sb-links-wrap{display:flex;align-items:flex-start;gap:24px}
 #sb-links{flex:1 1 auto;min-width:0}
-#mouse-spin{flex:0 0 auto;width:64px;max-width:20%;height:auto;cursor:pointer;transition:transform 0.9s ease}
+#mouse-spin{flex:0 0 auto;width:64px;max-width:20%;height:auto;cursor:pointer;transition:transform 0.9s ease;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 @media (hover:none) {#works-table tbody tr.work-row:hover{background-color:transparent}}
 @media (hover:none){#site-name:active,#sb-links a:active,#sb-contact a:active,#sb-upcoming a:active,#sb-links a:active span,#sb-upcoming a:active span{color:rgba(87,204,153,0.8)}#site-name,#sb-links a,#sb-contact a,#sb-upcoming a{-webkit-tap-highlight-color:transparent}}
 /* Header/body alignment: same left inset and fixed columns (PC + mobile) */
@@ -345,7 +345,7 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 
 <div id="sidebar">
   <div class="sb-section" id="sb-bio"></div>
-  <div class="sb-section" id="sb-links-wrap"><div id="sb-links"></div><img id="mouse-spin" src="/mouse.jpg" alt="mouse" title="mouse"></div>
+  <div class="sb-section" id="sb-links-wrap"><div id="sb-links"></div><img id="mouse-spin" src="/mouse.png" alt="mouse" title="mouse" draggable="false" oncontextmenu="return false"></div>
   <div class="sb-section" id="sb-upcoming"></div>
   <div class="sb-section" id="sb-contact"></div>
 </div>
@@ -895,6 +895,8 @@ window.addEventListener("resize", function() {
   var mouseRotation = 0;
   var mouseImg = document.getElementById("mouse-spin");
   if (mouseImg) {
+    mouseImg.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+    mouseImg.addEventListener("dragstart", function(e) { e.preventDefault(); });
     mouseImg.addEventListener("click", function() {
       mouseRotation += 360;
       mouseImg.style.transform = "rotate(" + mouseRotation + "deg)";
