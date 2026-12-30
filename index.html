@@ -822,8 +822,8 @@ window.addEventListener("resize", function() {
     resizeTimer = setTimeout(renderTable, 150);
   }
 });
-  // Soft keyboard-like click sound on every click/tap on mobile (touch) devices.
-  // Synthesized with Web Audio (short filtered noise burst), so no audio file is needed.
+  // Soft muffled "thock" click sound, only on clickable elements, on mobile (touch) devices.
+  // Synthesized with Web Audio, so no audio file is needed.
   // Capture phase so it fires even if a click handler stops propagation.
   var clickAudioCtx = null;
   function playClickSound() {
@@ -833,43 +833,38 @@ window.addEventListener("resize", function() {
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
       var t = clickAudioCtx.currentTime;
-      // Layer 1: low "thock" body - pitch drops quickly for a thick, tactile hit.
+      // Muffled "thock": a low sine pitch-drop through a lowpass filter.
+      // No noise burst, so there is no sharp/plosive attack - just a soft, dull tap.
       var osc = clickAudioCtx.createOscillator();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(240, t);
-      osc.frequency.exponentialRampToValueAtTime(80, t + 0.06);
-      var oscGain = clickAudioCtx.createGain();
-      oscGain.gain.setValueAtTime(0.22, t);
-      oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-      osc.connect(oscGain);
-      oscGain.connect(clickAudioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.07);
-      // Layer 2: noise transient, lower and longer than before for body.
-      var duration = 0.06;
-      var buffer = clickAudioCtx.createBuffer(1, Math.ceil(clickAudioCtx.sampleRate * duration), clickAudioCtx.sampleRate);
-      var data = buffer.getChannelData(0);
-      for (var i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.8);
-      }
-      var source = clickAudioCtx.createBufferSource();
-      source.buffer = buffer;
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(170, t);
+      osc.frequency.exponentialRampToValueAtTime(70, t + 0.07);
       var filter = clickAudioCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 1200;
-      filter.Q.value = 0.6;
+      filter.type = "lowpass";
+      filter.frequency.value = 420;
+      filter.Q.value = 0.5;
       var gain = clickAudioCtx.createGain();
-      gain.gain.setValueAtTime(0.3, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-      source.connect(filter);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.4, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      osc.connect(filter);
       filter.connect(gain);
       gain.connect(clickAudioCtx.destination);
-      source.start(t);
-      source.stop(t + duration);
+      osc.start(t);
+      osc.stop(t + 0.09);
     } catch (e) {}
   }
-  document.addEventListener("click", function() {
-    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+  function isClickable(el) {
+    while (el && el !== document.body) {
+      if (el.disabled) return false;
+      if (el.matches && el.matches('a, button, input, select, textarea, label, summary, [role="button"], [onclick]')) return true;
+      if (window.getComputedStyle && window.getComputedStyle(el).cursor === "pointer") return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+  document.addEventListener("click", function(e) {
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && isClickable(e.target)) {
       playClickSound();
     }
   }, { capture: true, passive: true });
