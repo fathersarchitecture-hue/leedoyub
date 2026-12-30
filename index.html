@@ -955,7 +955,9 @@ window.addEventListener("resize", function() {
       function bezier(a, b, c, t) { var u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
       function flyStep(ts) {
         if (!startTime) startTime = ts;
-        var t = Math.min((ts - startTime) / 1700, 1);
+        // Slow, weightless drift: 2.6s, eased in and out.
+        var rawT = Math.min((ts - startTime) / 2600, 1);
+        var t = rawT * rawT * (3 - 2 * rawT);
         var x, y;
         if (t < 0.55) {
           // Parabola from its perch up through the gap.
@@ -968,7 +970,8 @@ window.addEventListener("resize", function() {
           x = bezier(gapX, gapX - 160, exitX, v);
           y = bezier(gapY, gapY - 170, exitY, v);
         }
-        spin += 14;
+        spin += 2.2; // slow tumble, not a fast spin
+        y += Math.sin(rawT * Math.PI * 3) * 10 * Math.sin(rawT * Math.PI); // gentle zero-g bobbing
         var scale = 1 - t * 0.35;
         var opacity = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
         clone.style.visibility = "visible";
