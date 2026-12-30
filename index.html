@@ -833,20 +833,33 @@ window.addEventListener("resize", function() {
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
       var t = clickAudioCtx.currentTime;
-      var duration = 0.035;
+      // Layer 1: low "thock" body - pitch drops quickly for a thick, tactile hit.
+      var osc = clickAudioCtx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(240, t);
+      osc.frequency.exponentialRampToValueAtTime(80, t + 0.06);
+      var oscGain = clickAudioCtx.createGain();
+      oscGain.gain.setValueAtTime(0.22, t);
+      oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      osc.connect(oscGain);
+      oscGain.connect(clickAudioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.07);
+      // Layer 2: noise transient, lower and longer than before for body.
+      var duration = 0.06;
       var buffer = clickAudioCtx.createBuffer(1, Math.ceil(clickAudioCtx.sampleRate * duration), clickAudioCtx.sampleRate);
       var data = buffer.getChannelData(0);
       for (var i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.5);
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.8);
       }
       var source = clickAudioCtx.createBufferSource();
       source.buffer = buffer;
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "bandpass";
-      filter.frequency.value = 2200;
-      filter.Q.value = 0.8;
+      filter.frequency.value = 1200;
+      filter.Q.value = 0.6;
       var gain = clickAudioCtx.createGain();
-      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.setValueAtTime(0.3, t);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       source.connect(filter);
       filter.connect(gain);
