@@ -943,7 +943,9 @@ window.addEventListener("resize", function() {
       var gapY = (nameRect.bottom + bioRect.top) / 2;
       var clone = mouseImg.cloneNode(true);
       clone.removeAttribute("id");
-      clone.style.cssText = "position:fixed;left:0;top:0;margin:0;width:" + rect.width + "px;height:auto;z-index:9999;pointer-events:none;";
+      // Place the clone exactly over the original (and hidden for the first
+      // frame) so it never flashes at the top-left corner before flying.
+      clone.style.cssText = "position:fixed;left:0;top:0;margin:0;width:" + rect.width + "px;height:auto;z-index:9999;pointer-events:none;visibility:hidden;transform:translate(" + rect.left + "px," + rect.top + "px) rotate(" + mouseRotation + "deg);";
       document.body.appendChild(clone);
       mouseImg.style.visibility = "hidden";
       var startX = rect.left, startY = rect.top;
@@ -969,6 +971,7 @@ window.addEventListener("resize", function() {
         spin += 14;
         var scale = 1 - t * 0.35;
         var opacity = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+        clone.style.visibility = "visible";
         clone.style.transform = "translate(" + x + "px," + y + "px) rotate(" + spin + "deg) scale(" + scale + ")";
         clone.style.opacity = opacity;
         if (t < 1) { requestAnimationFrame(flyStep); }
