@@ -834,44 +834,45 @@ window.addEventListener("resize", function() {
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
       // After John Cage's Seven2: low sustained tones placed by chance
       // inside a flexible time bracket, surrounded by silence.
-      // Four dice still decide, in narrow ranges.
+      // Four dice decide, and further chance is layered on top, in wide ranges.
       var diePitch = 1 + Math.floor(Math.random() * 6);
       var dieLength = 1 + Math.floor(Math.random() * 6);
       var dieSilence = 1 + Math.floor(Math.random() * 6);
       var dieTexture = 1 + Math.floor(Math.random() * 6);
       if (dieSilence === 6) return; // silence is part of the piece
-      // Time bracket: the tone may begin anywhere within 0-180ms.
-      var t = clickAudioCtx.currentTime + Math.random() * 0.18;
-      // Low resonance: pitch die gives -3 to +2 semitones around 110Hz (about 92-123Hz).
-      var freq = 110 * Math.pow(2, (diePitch - 4) / 12);
-      // Length die: the resonance lasts 0.9s to 2.15s, fading slowly.
-      var duration = 0.9 + (dieLength - 1) * 0.25;
-      // Texture die: slow swell-in of 60-210ms, like a bowed string entering.
-      var attack = 0.06 + (dieTexture - 1) * 0.03;
+      // Time bracket: the tone may begin anywhere within 0-450ms.
+      var t = clickAudioCtx.currentTime + Math.random() * 0.45;
+      // Low resonance: pitch die plus chance gives -7 to +7 semitones around 110Hz (about 73-165Hz),
+      // with a further random detune of up to a quarter tone.
+      var freq = 110 * Math.pow(2, ((diePitch - 3.5) * 2.4 + (Math.random() * 2 - 1) * 0.5) / 12);
+      // Length die plus chance: the resonance lasts 0.5s to 3.2s, fading slowly.
+      var duration = 0.5 + (dieLength - 1) * 0.35 + Math.random() * 0.95;
+      // Texture die plus chance: swell-in of 30-450ms, like a bowed string entering.
+      var attack = 0.03 + (dieTexture - 1) * 0.05 + Math.random() * 0.17;
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = 320 * (0.8 + (dieTexture - 1) * 0.08);
+      filter.frequency.value = 320 * (0.55 + (dieTexture - 1) * 0.16 + Math.random() * 0.25);
       filter.Q.value = 0.4;
       filter.connect(clickAudioCtx.destination);
-      // Fundamental, kept very quiet (peak 0.055).
+      // Fundamental, kept very quiet (peak 0.03-0.06, by chance).
       var osc = clickAudioCtx.createOscillator();
       osc.type = "sine";
       osc.frequency.value = freq;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.055, t + attack);
+      gain.gain.exponentialRampToValueAtTime(0.03 + Math.random() * 0.03, t + attack);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       osc.connect(gain);
       gain.connect(filter);
       osc.start(t);
       osc.stop(t + duration);
-      // A faint octave partial above it, quieter still, for a hollow resonance.
+      // A faint partial above it, quieter still - sometimes absent, sometimes a fifth, sometimes an octave.
       var partial = clickAudioCtx.createOscillator();
       partial.type = "sine";
-      partial.frequency.value = freq * 2;
+      partial.frequency.value = freq * (Math.random() < 0.5 ? 1.5 : 2);
       var partialGain = clickAudioCtx.createGain();
       partialGain.gain.setValueAtTime(0.0001, t);
-      partialGain.gain.exponentialRampToValueAtTime(0.016, t + attack * 1.4);
+      partialGain.gain.exponentialRampToValueAtTime(Math.random() < 0.3 ? 0.0001 : 0.008 + Math.random() * 0.012, t + attack * 1.4);
       partialGain.gain.exponentialRampToValueAtTime(0.0001, t + duration * 0.7);
       partial.connect(partialGain);
       partialGain.connect(filter);
