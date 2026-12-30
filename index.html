@@ -833,25 +833,25 @@ window.addEventListener("resize", function() {
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
       var t = clickAudioCtx.currentTime;
-      // Muffled "thock": a low sine pitch-drop through a lowpass filter.
-      // No noise burst, so there is no sharp/plosive attack - just a soft, dull tap.
+      // Short muffled rubber "thock" with a spoonful of cheer: a slightly higher
+      // sine pitch-drop through a lowpass filter. No noise burst, so no sharp/plosive
       var osc = clickAudioCtx.createOscillator();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(170, t);
-      osc.frequency.exponentialRampToValueAtTime(70, t + 0.07);
+      osc.frequency.setValueAtTime(215, t);
+      osc.frequency.exponentialRampToValueAtTime(95, t + 0.04);
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = 420;
+      filter.frequency.value = 650;
       filter.Q.value = 0.5;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.4, t + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.42, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(clickAudioCtx.destination);
       osc.start(t);
-      osc.stop(t + 0.09);
+      osc.stop(t + 0.055);
     } catch (e) {}
   }
   function isClickable(el) {
