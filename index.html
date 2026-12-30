@@ -832,10 +832,11 @@ window.addEventListener("resize", function() {
       if (!AudioCtx) return;
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
-      // Three dice decide by chance - ranges kept narrow so it never sounds clownish.
+      // Four dice decide by chance - ranges kept narrow so it never sounds clownish.
       var diePitch = 1 + Math.floor(Math.random() * 6);   // pitch
       var dieLength = 1 + Math.floor(Math.random() * 6);  // length
       var dieSilence = 1 + Math.floor(Math.random() * 6); // silence
+      var dieTexture = 1 + Math.floor(Math.random() * 6); // texture
       if (dieSilence === 6) return; // a six means silence is the sound
       var t = clickAudioCtx.currentTime;
       // Pitch die: -3 to +2 semitones around 215Hz (about 181-241Hz).
@@ -850,11 +851,14 @@ window.addEventListener("resize", function() {
       osc.frequency.exponentialRampToValueAtTime(startFreq * 0.44, t + duration * 0.72);
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = 650 * startFreq / 215;
-      filter.Q.value = 0.5;
+      // Texture die: lowpass cutoff x0.78-1.23 and Q 0.4-0.8 - duller to slightly brighter,
+      // always within the same muffled rubber family.
+      filter.frequency.value = 650 * startFreq / 215 * (0.78 + (dieTexture - 1) * 0.09);
+      filter.Q.value = 0.4 + (dieTexture - 1) * 0.08;
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.004);
+      // Texture die also softens/sharpens the attack a touch: 3ms to 8ms.
+      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.003 + (dieTexture - 1) * 0.001);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       osc.connect(filter);
       filter.connect(gain);
