@@ -832,17 +832,22 @@ window.addEventListener("resize", function() {
       if (!AudioCtx) return;
       if (!clickAudioCtx) clickAudioCtx = new AudioCtx();
       if (clickAudioCtx.state === "suspended") clickAudioCtx.resume();
-      // John Cage style chance: sometimes silence is the sound (15%).
-      if (Math.random() < 0.15) return;
+      // Three dice decide by chance - ranges kept narrow so it never sounds clownish.
+      var diePitch = 1 + Math.floor(Math.random() * 6);   // pitch
+      var dieLength = 1 + Math.floor(Math.random() * 6);  // length
+      var dieSilence = 1 + Math.floor(Math.random() * 6); // silence
+      if (dieSilence === 6) return; // a six means silence is the sound
       var t = clickAudioCtx.currentTime;
-      // Chance pitch: a random semitone between -4 and +5 around 215Hz.
-      var startFreq = 215 * Math.pow(2, (Math.floor(Math.random() * 10) - 4) / 12);
+      // Pitch die: -3 to +2 semitones around 215Hz (about 181-241Hz).
+      var startFreq = 215 * Math.pow(2, (diePitch - 4) / 12);
+      // Length die: 45ms to 65ms in 4ms steps.
+      var duration = 0.045 + (dieLength - 1) * 0.004;
       // Short muffled rubber "thock" with a spoonful of cheer: a slightly higher
       // sine pitch-drop through a lowpass filter. No noise burst, so no sharp/plosive
       var osc = clickAudioCtx.createOscillator();
       osc.type = "sine";
       osc.frequency.setValueAtTime(startFreq, t);
-      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.44, t + 0.04);
+      osc.frequency.exponentialRampToValueAtTime(startFreq * 0.44, t + duration * 0.72);
       var filter = clickAudioCtx.createBiquadFilter();
       filter.type = "lowpass";
       filter.frequency.value = 650 * startFreq / 215;
@@ -850,12 +855,12 @@ window.addEventListener("resize", function() {
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
       gain.gain.exponentialRampToValueAtTime(0.3, t + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(clickAudioCtx.destination);
       osc.start(t);
-      osc.stop(t + 0.055);
+      osc.stop(t + duration);
     } catch (e) {}
   }
   function isClickable(el) {
