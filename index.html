@@ -858,7 +858,7 @@ window.addEventListener("resize", function() {
       var gain = clickAudioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
       // Texture die also softens/sharpens the attack a touch: 1.5ms to 4ms.
-      gain.gain.exponentialRampToValueAtTime(0.19, t + 0.0015 + (dieTexture - 1) * 0.0005);
+      gain.gain.exponentialRampToValueAtTime(0.1, t + 0.0015 + (dieTexture - 1) * 0.0005); // quiet, like volume step 4 at most
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
       osc.connect(filter);
       filter.connect(gain);
@@ -880,7 +880,7 @@ window.addEventListener("resize", function() {
       tickFilter.frequency.value = 2800 * (0.85 + (dieTexture - 1) * 0.06);
       tickFilter.Q.value = 0.7;
       var tickGain = clickAudioCtx.createGain();
-      tickGain.gain.setValueAtTime(0.045, t);
+      tickGain.gain.setValueAtTime(0.025, t);
       tickGain.gain.exponentialRampToValueAtTime(0.0001, t + tickDuration);
       tick.connect(tickFilter);
       tickFilter.connect(tickGain);
