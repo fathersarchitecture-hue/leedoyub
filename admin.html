@@ -42,6 +42,18 @@
     .dim-d-wrap { display: inline-flex; align-items: center; gap: 4px; }
     .dim-unit, .size-original { color: #999; font-size: 11px; }
     .size-original { margin-top: 3px; }
+  
+    #works-table th, #works-table td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #works-table td { padding: 5px 6px; vertical-align: middle; }
+    #works-table colgroup col.col-price { width: 140px; }
+    .sold-sticker { display: inline-block; background: #d92323; color: #fff; font-weight: 700;
+      font-size: 10px; letter-spacing: .08em; padding: 2px 7px; border-radius: 999px;
+      transform: rotate(-4deg); margin-left: 6px; vertical-align: middle;
+      box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .field input[type="checkbox"] { width: auto; }
+    @media (max-width: 768px) {
+      input, textarea, select, .dim-inputs .dim-input { font-size: 16px !important; }
+    }
   </style>
   <style>
     * { margin: 0; padding: 0; }
@@ -206,7 +218,7 @@
     #works-table colgroup col.col-num     { width: 30px; }
     #works-table colgroup col.col-title   { width: 22%; }
     #works-table colgroup col.col-medium  { width: auto; }
-    #works-table colgroup col.col-size    { width: 235px; }
+    #works-table colgroup col.col-size    { width: 150px; }
     #works-table colgroup col.col-year    { width: 55px; }
     #works-table colgroup col.col-actions { width: 168px; }
 
@@ -491,6 +503,7 @@
         <col class="col-medium">
         <col class="col-size">
         <col class="col-year">
+        <col class="col-price">
         <col class="col-actions">
       </colgroup>
       <thead>
@@ -499,8 +512,9 @@
           <th class="col-num">#</th>
           <th class="col-title">Title</th>
           <th class="col-medium">Medium</th>
-          <th class="col-size">Type / Size</th>
+          <th class="col-size">Size</th>
           <th class="col-year">Year</th>
+          <th class="col-price">Price</th>
           <th class="col-actions"></th>
         </tr>
       </thead>
@@ -532,6 +546,13 @@
         <label for="f-year">Year</label>
         <input id="f-year" type="number" required min="1900" max="2100" />
       </div>
+        <div class="field">
+          <label for="f-price">Price (admin only)</label>
+          <input id="f-price" type="text" placeholder="e.g. ₩1,200,000">
+        </div>
+        <div class="field">
+          <label><input id="f-sold" type="checkbox"> Sold<span class="sold-sticker">SOLD</span></label>
+        </div>
       <div class="field">
         <label for="f-description">Description</label>
         <textarea id="f-description"></textarea>
@@ -942,30 +963,6 @@ var existingFullUrls = [];  // original URLs already in Firestore
       d: editor.querySelector('[data-dim="d"]').value
     };
   }
-  function bindRowDimEditors() {
-    document.querySelectorAll("#works-tbody .dim-editor").forEach(function(editor) {
-      var id = editor.closest("tr").dataset.id;
-      editor.querySelectorAll(".type-btn").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          if (editor.dataset.type === btn.dataset.type) return;
-          setEditorType(editor, btn.dataset.type);
-          if (item) item.data.type = btn.dataset.type;
-          db.collection("works").doc(id).update({ type: btn.dataset.type })
-            .catch(function(err) { alert("Type save failed: " + err.message); loadWorks(); });
-        });
-      });
-      editor.querySelectorAll(".dim-input").forEach(function(inp) {
-        inp.addEventListener("change", function() {
-          var dims = editorDims(editor);
-          var size = composeSize(editor.dataset.type, dims.h, dims.w, dims.d);
-          if (!size) { alert("Enter H \u00d7 W" + (editor.dataset.type === "sculpture" ? " \u00d7 D" : "") + " in cm."); loadWorks(); return; }
-          if (item) { item.data.type = editor.dataset.type; item.data.size = size; }
-          db.collection("works").doc(id).update({ type: editor.dataset.type, size: size })
-            .catch(function(err) { alert("Size save failed: " + err.message); loadWorks(); });
-        });
-      });
-    });
-  }
   var formType = "painting";
   var formSizeDirty = true;
   function syncFormSize() {
@@ -1036,16 +1033,15 @@ function loadWorks() {
           '<td class="col-num">' + (idx + 1) + '</td>' +
           '<td class="col-title">' + esc(d.title || "") + '</td>' +
           '<td class="col-medium">' + esc(d.medium || "") + '</td>' +
-          '<td class="col-size">' + dimEditorHTML(workType(d), parseDims(d.size), '') + (isCleanSize(d.size) ? '' : '<div class="size-original">' + esc(d.size) + '</div>') + '</td>' +
+          '<td class="col-size">' + esc(d.size || "") + '</td>' +
           '<td class="col-year">' + esc(String(d.year || "")) + '</td>' +
+          '<td class="col-price">' + esc(d.price || "") + (d.sold ? '<span class="sold-sticker">SOLD</span>' : '') + '</td>' +
           '<td class="col-actions"><div class="actions-wrap">' +
             '<button class="btn-action edit-btn" data-id="' + item.id + '">Edit</button>' +
             '<button class="btn-action del delete-btn" data-id="' + item.id + '">Delete</button>' +
           '</div></td>';
         tbody.appendChild(tr);
       });
-
-      bindRowDimEditors();
   tbody.querySelectorAll(".edit-btn").forEach(function(btn) {
         btn.addEventListener("click", function() { openEdit(this.dataset.id); });
       });
@@ -1120,6 +1116,8 @@ function loadWorks() {
       document.getElementById("f-size").value = d.size || "";
     initFormDims(d);
       document.getElementById("f-year").value = d.year || "";
+    document.getElementById("f-price").value = d.price || "";
+    document.getElementById("f-sold").checked = !!d.sold;
       document.getElementById("f-description").value = d.description || "";
       existingUrls         = (d.imageUrls || []).slice();
       existingOriginalUrls = (d.imageUrlsOriginal || []).slice();
@@ -1152,6 +1150,8 @@ var data = {
       size:        document.getElementById("f-size").value.trim(),
     type:   formType,
       year:        parseInt(document.getElementById("f-year").value, 10),
+      price:  document.getElementById("f-price").value.trim(),
+      sold:   document.getElementById("f-sold").checked,
       description: (document.getElementById("f-description").value || "").trim()
     };
 
