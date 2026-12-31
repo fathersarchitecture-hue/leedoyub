@@ -31,7 +31,18 @@
     .flatpickr-weekday { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
   #profile-form > div[style*="margin-top:10px"]{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:5} .upcoming-row{flex-wrap:wrap} .upcoming-row input,.upcoming-row select{min-width:0}html{color-scheme:light} #profile-form button[type="submit"]{color:#000 !important;background:#fff !important;-webkit-text-fill-color:#000 !important}@media (max-width: 768px) { .btn-action { padding: 12px 14px; min-width: 48px; min-height: 48px; font-size: 13px; } }
   
-</style>
+
+    .type-toggle { display: inline-flex; border: 1px solid #ccc; margin-bottom: 6px; }
+    .type-btn { background: #fff; border: 0; padding: 4px 10px; font: inherit; cursor: pointer; color: #666; }
+    .type-btn + .type-btn { border-left: 1px solid #ccc; }
+    .type-btn.active { background: #111; color: #fff; }
+    .dim-inputs { display: flex; align-items: center; gap: 4px; }
+    .dim-inputs .dim-input { width: 52px; padding: 4px 6px; border: 1px solid #ccc; font: inherit; box-sizing: border-box; }
+    .col-size .dim-inputs .dim-input { width: 46px; }
+    .dim-d-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .dim-unit, .size-original { color: #999; font-size: 11px; }
+    .size-original { margin-top: 3px; }
+  </style>
   <style>
     * { margin: 0; padding: 0; }
     body {
@@ -193,9 +204,9 @@
     }
     #works-table colgroup col.col-drag    { width: 20px; }
     #works-table colgroup col.col-num     { width: 30px; }
-    #works-table colgroup col.col-title   { width: 28%; }
+    #works-table colgroup col.col-title   { width: 22%; }
     #works-table colgroup col.col-medium  { width: auto; }
-    #works-table colgroup col.col-size    { width: 120px; }
+    #works-table colgroup col.col-size    { width: 235px; }
     #works-table colgroup col.col-year    { width: 55px; }
     #works-table colgroup col.col-actions { width: 168px; }
 
@@ -488,7 +499,7 @@
           <th class="col-num">#</th>
           <th class="col-title">Title</th>
           <th class="col-medium">Medium</th>
-          <th class="col-size">Size</th>
+          <th class="col-size">Type / Size</th>
           <th class="col-year">Year</th>
           <th class="col-actions"></th>
         </tr>
@@ -513,9 +524,10 @@
         <input id="f-medium" type="text" required />
       </div>
       <div class="field">
-        <label for="f-size">Size</label>
-        <input id="f-size" type="text" required />
-      </div>
+          <label>Type / Size (cm)</label>
+          <div id="f-dim-editor"></div>
+          <input id="f-size" type="hidden">
+        </div>
       <div class="field">
         <label for="f-year">Year</label>
         <input id="f-year" type="number" required min="1900" max="2100" />
@@ -879,7 +891,121 @@ var existingFullUrls = [];  // original URLs already in Firestore
     setTimeout(function() { el.classList.remove("visible"); }, 1500);
   }
 
-  function loadWorks() {
+  
+  // Painting / Sculpture type + dimension inputs.
+  // The stored size string keeps its existing format ("H \u00d7 W cm" /
+  // "H \u00d7 W \u00d7 D cm"), so the main page display is unchanged.
+  function parseDims(size) {
+    return String(size || "").match(/\d+(?:\.\d+)?/g) || [];
+  }
+  function isCleanSize(size) {
+    return /^\s*\d+(?:\.\d+)?\s*[\u00d7x]\s*\d+(?:\.\d+)?(\s*[\u00d7x]\s*\d+(?:\.\d+)?)?\s*(cm)?\s*$/i.test(String(size || ""));
+  }
+  function workType(d) {
+    if (d && (d.type === "painting" || d.type === "sculpture")) return d.type;
+    return parseDims(d && d.size).length >= 3 ? "sculpture" : "painting";
+  }
+  function composeSize(type, h, w, dep) {
+    var vals = type === "sculpture" ? [h, w, dep] : [h, w];
+    for (var i = 0; i < vals.length; i++) {
+      if (!/^\d+(?:\.\d+)?$/.test(String(vals[i]).trim()) || parseFloat(vals[i]) <= 0) return null;
+    }
+    return vals.map(function(v) { return String(parseFloat(v)); }).join(" \u00d7 ") + " cm";
+  }
+  function dimEditorHTML(type, dims, idPrefix) {
+    dims = dims || [];
+    function input(dim, label, val) {
+      return '<input class="dim-input" type="number" min="0" step="any" inputmode="decimal" data-dim="' + dim +
+        '" placeholder="' + label + '" aria-label="' + label + '"' +
+        (idPrefix ? ' id="' + idPrefix + dim + '"' : '') + ' value="' + (val || "") + '">';
+    }
+    return '<div class="dim-editor" data-type="' + type + '">' +
+      '<div class="type-toggle" role="group" aria-label="Type">' +
+        '<button type="button" class="type-btn' + (type === "painting" ? " active" : "") + '" data-type="painting">Painting</button>' +
+        '<button type="button" class="type-btn' + (type === "sculpture" ? " active" : "") + '" data-type="sculpture">Sculpture</button>' +
+      '</div>' +
+      '<div class="dim-inputs">' + input("h", "H", dims[0]) + '<span>\u00d7</span>' + input("w", "W", dims[1]) +
+        '<span class="dim-d-wrap"' + (type === "sculpture" ? "" : ' style="display:none"') + '><span>\u00d7</span>' + input("d", "D", dims[2]) + '</span>' +
+        '<span class="dim-unit">cm</span></div></div>';
+  }
+  function setEditorType(editor, type) {
+    editor.dataset.type = type;
+    editor.querySelectorAll(".type-btn").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.type === type);
+    });
+    editor.querySelector(".dim-d-wrap").style.display = type === "sculpture" ? "" : "none";
+  }
+  function editorDims(editor) {
+    return {
+      h: editor.querySelector('[data-dim="h"]').value,
+      w: editor.querySelector('[data-dim="w"]').value,
+      d: editor.querySelector('[data-dim="d"]').value
+    };
+  }
+  function bindRowDimEditors() {
+    document.querySelectorAll("#works-tbody .dim-editor").forEach(function(editor) {
+      var id = editor.closest("tr").dataset.id;
+      editor.querySelectorAll(".type-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          if (editor.dataset.type === btn.dataset.type) return;
+          setEditorType(editor, btn.dataset.type);
+          if (item) item.data.type = btn.dataset.type;
+          db.collection("works").doc(id).update({ type: btn.dataset.type })
+            .catch(function(err) { alert("Type save failed: " + err.message); loadWorks(); });
+        });
+      });
+      editor.querySelectorAll(".dim-input").forEach(function(inp) {
+        inp.addEventListener("change", function() {
+          var dims = editorDims(editor);
+          var size = composeSize(editor.dataset.type, dims.h, dims.w, dims.d);
+          if (!size) { alert("Enter H \u00d7 W" + (editor.dataset.type === "sculpture" ? " \u00d7 D" : "") + " in cm."); loadWorks(); return; }
+          if (item) { item.data.type = editor.dataset.type; item.data.size = size; }
+          db.collection("works").doc(id).update({ type: editor.dataset.type, size: size })
+            .catch(function(err) { alert("Size save failed: " + err.message); loadWorks(); });
+        });
+      });
+    });
+  }
+  var formType = "painting";
+  var formSizeDirty = true;
+  function syncFormSize() {
+    var editor = document.querySelector("#f-dim-editor .dim-editor");
+    if (!editor) return;
+    var dims = editorDims(editor);
+    var size = composeSize(formType, dims.h, dims.w, dims.d);
+    if (size) document.getElementById("f-size").value = size;
+  }
+  function renderFormDims(type, dims, note) {
+    formType = type;
+    var box = document.getElementById("f-dim-editor");
+    box.innerHTML = dimEditorHTML(type, dims, "f-") +
+      (note ? '<div class="size-original">' + esc(note) + '</div>' : "");
+    var editor = box.querySelector(".dim-editor");
+    editor.querySelectorAll(".type-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        formType = btn.dataset.type;
+        formSizeDirty = true;
+        setEditorType(editor, formType);
+        syncFormSize();
+      });
+    });
+    editor.querySelectorAll(".dim-input").forEach(function(inp) {
+      inp.addEventListener("input", function() { formSizeDirty = true; syncFormSize(); });
+    });
+  }
+  function resetFormDims() {
+    formSizeDirty = true;
+    document.getElementById("f-size").value = "";
+    renderFormDims("painting", [], "");
+  }
+  function initFormDims(d) {
+    formSizeDirty = false;
+    var clean = isCleanSize(d.size);
+    renderFormDims(workType(d), parseDims(d.size), clean ? "" : d.size);
+  }
+  resetFormDims();
+
+function loadWorks() {
     // order 필드가 있으면 그 순서로, 없으면 year desc
     db.collection("works").get().then(function(snapshot) {
       var docs = [];
@@ -910,7 +1036,7 @@ var existingFullUrls = [];  // original URLs already in Firestore
           '<td class="col-num">' + (idx + 1) + '</td>' +
           '<td class="col-title">' + esc(d.title || "") + '</td>' +
           '<td class="col-medium">' + esc(d.medium || "") + '</td>' +
-          '<td class="col-size">' + esc(d.size || "") + '</td>' +
+          '<td class="col-size">' + dimEditorHTML(workType(d), parseDims(d.size), '') + (isCleanSize(d.size) ? '' : '<div class="size-original">' + esc(d.size) + '</div>') + '</td>' +
           '<td class="col-year">' + esc(String(d.year || "")) + '</td>' +
           '<td class="col-actions"><div class="actions-wrap">' +
             '<button class="btn-action edit-btn" data-id="' + item.id + '">Edit</button>' +
@@ -919,7 +1045,8 @@ var existingFullUrls = [];  // original URLs already in Firestore
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll(".edit-btn").forEach(function(btn) {
+      bindRowDimEditors();
+  tbody.querySelectorAll(".edit-btn").forEach(function(btn) {
         btn.addEventListener("click", function() { openEdit(this.dataset.id); });
       });
       tbody.querySelectorAll(".delete-btn").forEach(function(btn) {
@@ -959,6 +1086,7 @@ var existingFullUrls = [];  // original URLs already in Firestore
     existingUrls = []; existingOriginalUrls = []; existingFullUrls = []; pendingImages = [];
     document.getElementById("form-title").textContent = "Add work";
     document.getElementById("work-form").reset();
+  resetFormDims();
     document.getElementById("form-error").textContent = "";
     setProgress("", -1);
     renderImgStrip();
@@ -990,6 +1118,7 @@ var existingFullUrls = [];  // original URLs already in Firestore
       document.getElementById("f-title").value = d.title || "";
       document.getElementById("f-medium").value = d.medium || "";
       document.getElementById("f-size").value = d.size || "";
+    initFormDims(d);
       document.getElementById("f-year").value = d.year || "";
       document.getElementById("f-description").value = d.description || "";
       existingUrls         = (d.imageUrls || []).slice();
@@ -1007,10 +1136,21 @@ var existingFullUrls = [];  // original URLs already in Firestore
     e.preventDefault();
     document.getElementById("form-error").textContent = "";
 
-    var data = {
+    
+    var formEditor = document.querySelector("#f-dim-editor .dim-editor");
+    var formDims = editorDims(formEditor);
+    var composedSize = formSizeDirty ? composeSize(formType, formDims.h, formDims.w, formDims.d) : null;
+    if (formSizeDirty && !composedSize) {
+      alert("Enter H \u00d7 W" + (formType === "sculpture" ? " \u00d7 D" : "") + " in cm.");
+      return;
+    }
+    if (composedSize) document.getElementById("f-size").value = composedSize;
+    var includeType = formSizeDirty || isCleanSize(document.getElementById("f-size").value);
+var data = {
       title:       document.getElementById("f-title").value.trim(),
       medium:      document.getElementById("f-medium").value.trim(),
       size:        document.getElementById("f-size").value.trim(),
+    type:   formType,
       year:        parseInt(document.getElementById("f-year").value, 10),
       description: (document.getElementById("f-description").value || "").trim()
     };
