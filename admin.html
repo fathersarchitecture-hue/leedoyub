@@ -73,13 +73,13 @@
     #page-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      display: grid; grid-template-columns: 1fr auto 1fr;
       padding: 14px 0;
       border-bottom: 1px solid #f4f4f4;
       margin-bottom: 12px;
     }
-    #site-name { font-size: 12px; font-weight: bold; }
-    #btn-logout {
+    #site-name { grid-column: 2; text-align: center; font-size: 12pt; font-weight: bold; }
+    #btn-logout { grid-column: 3; justify-self: end;
       font: normal 12px Arial, Helvetica, sans-serif;
       background: none;
       border: 1px solid #ccc;
@@ -398,7 +398,7 @@
     #progress-bar { height: 3px; background: #000; width: 0%; }
     #btn-save:disabled { opacity: 0.45; cursor: default; }
 
-    button[type="submit"] { font-weight: bold; }
+    button[type="submit"] { font-weight: bold; } #btn-save { position: sticky; bottom: 12px; z-index: 5; font-size: 14px; font-weight: bold; padding: 10px 32px; background: #000; color: #fff; border: 2px solid #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
 
     @media (max-width: 680px) {
       /* Save Profile button row */
@@ -1052,7 +1052,7 @@ function loadWorks() {
         tr.dataset.id = item.id;
         tr.innerHTML =
           '<td class="col-drag"><span class="drag-handle" title="드래그하여 순서 변경">⠿</span></td>' +
-          '<td class="col-num">' + (idx + 1) + '</td>' +
+          '<td class="col-num">' + (docs.length - idx) + '</td>' +
           '<td class="col-title">' + esc(d.title || "") + '</td>' +
           '<td class="col-medium">' + esc(d.medium || "") + '</td>' +
           '<td class="col-size">' + esc(d.size || "") + '</td>' +
@@ -1085,7 +1085,7 @@ function loadWorks() {
           var batch = db.batch();
           rows.forEach(function(row, idx) {
             // 번호 업데이트
-            row.querySelector(".col-num").textContent = idx + 1;
+            row.querySelector(".col-num").textContent = rows.length - idx;
             var docId = row.dataset.id;
             batch.update(db.collection("works").doc(docId), { order: idx });
           });
