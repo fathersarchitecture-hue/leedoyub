@@ -109,10 +109,10 @@ a:visited { color: #551a8b; }
   #search-input::placeholder { color: #a0a0a0; text-align: left; }
   #sidebar #sb-bio { width: calc((100% - 5vw) / 3); padding-right: 0; }
   #sidebar.open { max-height: 2400px; }
-  a:hover, button:hover, .toggle-all-btn:hover, #site-name:hover, #search-input:hover { color: rgba(87,204,153,0.8); }
-  #works-table tbody tr.work-row .work-title-text:hover, #works-table tbody td.col-size:hover { color: rgba(87,204,153,0.8); }
+  a:hover, button:hover, .toggle-all-btn:hover, #site-name:hover, #search-input:hover { color: rgba(90,184,166,0.8); }
+  #works-table tbody tr.work-row .work-title-text:hover, #works-table tbody td.col-size:hover { color: rgba(90,184,166,0.8); }
 #works-table tbody td.col-size { cursor: pointer; }
-  #sb-links a:hover, #sb-upcoming a:hover, #sb-contact a:hover, #sb-links a:hover span, #sb-upcoming a:hover span { color: rgba(87,204,153,0.8); }
+  #sb-links a:hover, #sb-upcoming a:hover, #sb-contact a:hover, #sb-links a:hover span, #sb-upcoming a:hover span { color: rgba(90,184,166,0.8); }
 }
 #works-table-wrap { margin-left: calc(1vw - 8px); margin-right: calc(1vw - 8px); }
 #works-table {
@@ -153,7 +153,7 @@ a:visited { color: #551a8b; }
       border-bottom: 1px solid #F4F4F4;
     }
 .work-title-text { cursor: pointer; }
-.work-title-text:hover { color: #57cc99; }
+.work-title-text:hover { color: #5AB8A6; }
 #works-table tbody tr.work-row td {
       padding: 1px 6px;
       vertical-align: top;
@@ -284,7 +284,7 @@ a.ex-link, a.ex-link:link, a.ex-link:visited, a.ex-link:hover, a.ex-link:active 
 a.ex-link:hover {text-decoration:underline}
 .detail-desc {max-width:640px;margin-left:4.5vw;font-size:11px;font-weight:400;color:#000;margin-top:1em;white-space:pre-line}
 #works-table tbody tr.work-row.open td, #works-table tbody tr.work-row.open:hover td {background:#fff}
-#works-table tbody tr.work-row.open td.col-title {color:rgba(87,204,153,0.35)}
+#works-table tbody tr.work-row.open td.col-title {color:rgba(90,184,166,0.35)}
 * {-webkit-tap-highlight-color:transparent}
 a:active, button:active, tr.work-row:active {background-color:transparent}
 tr.work-row, tr.work-row td {-webkit-tap-highlight-color:transparent}
@@ -294,7 +294,7 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 #mouse-spin{flex:0 0 auto;width:64px;max-width:20%;height:auto;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 @media (max-width:640px){#sb-bio-wrap{position:relative}#mouse-spin{position:absolute;width:39px;left:auto;right:-6px;bottom:-14px}}
 @media (hover:none) {#works-table tbody tr.work-row:hover{background-color:transparent}}
-@media (hover:none){#site-name:active,#sb-links a:active,#sb-contact a:active,#sb-upcoming a:active,#sb-links a:active span,#sb-upcoming a:active span{color:rgba(87,204,153,0.8)}#site-name,#sb-links a,#sb-contact a,#sb-upcoming a{-webkit-tap-highlight-color:transparent}}
+@media (hover:none){#site-name:active,#sb-links a:active,#sb-contact a:active,#sb-upcoming a:active,#sb-links a:active span,#sb-upcoming a:active span{color:rgba(90,184,166,0.8)}#site-name,#sb-links a,#sb-contact a,#sb-upcoming a{-webkit-tap-highlight-color:transparent}}
 /* Header/body alignment: same left inset and fixed columns (PC + mobile) */
 #works-table { table-layout: fixed; }
 #works-table thead th, #works-table tbody tr.work-row td {
@@ -324,7 +324,7 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 }
 #site-name:focus { outline: none; }
 #site-name:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-</style>
+@media (min-width:641px){#sb-bio-wrap{position:relative}#mouse-spin{display:none}#sidebar.open #mouse-spin{display:block;position:absolute;top:0;right:-3vw;width:32px;max-width:none;z-index:20}}</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y79DDP3N9"></script>
 <script>
@@ -347,7 +347,7 @@ tr.work-row:active, tr.work-row:focus, tr.work-row td:active, tr.work-row td:foc
 <div id="sidebar">
   <div id="sb-bio-wrap"><div class="sb-section" id="sb-bio"></div></div>
 <div class="sb-section" id="sb-links-wrap"><div id="sb-links"></div><img id="mouse-spin" src="/mouse.png" alt="mouse" title="mouse" draggable="false" oncontextmenu="return false"></div>
-<script>(function(){var m=document.getElementById("mouse-spin"),b=document.getElementById("sb-bio-wrap"),l=document.getElementById("sb-links-wrap"),q=window.matchMedia("(max-width:640px)");function place(){(q.matches?b:l).appendChild(m);}place();if(q.addEventListener)q.addEventListener("change",place);else if(q.addListener)q.addListener(place);})();</script>
+<script>(function(){var m=document.getElementById("mouse-spin"),b=document.getElementById("sb-bio-wrap"),l=document.getElementById("sb-links-wrap"),q=window.matchMedia("(max-width:640px)");function place(){b.appendChild(m);}place();if(q.addEventListener)q.addEventListener("change",place);else if(q.addListener)q.addListener(place);})();</script>
   <div class="sb-section" id="sb-upcoming"></div>
   <div class="sb-section" id="sb-contact"></div>
 </div>
