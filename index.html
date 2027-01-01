@@ -916,7 +916,7 @@ window.addEventListener("resize", function() {
       }
       mouseRotation += mouseVelocity;
       mouseTotalTurns += Math.abs(mouseVelocity);
-      if (!mouseFlown && mouseTotalTurns >= 360 * 13) { mouseFlyAway(); return; }
+      if (!mouseFlown && mouseTotalTurns >= 360 * 13) { mouseFlown = true; mouseVelocity = 0; if (clone) clone.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return; }
       mouseImg.style.transform = "rotate(" + mouseRotation + "deg)";
       var settled = !mouseHolding && Math.abs(mouseVelocity) < 0.02 &&
         Math.abs(Math.sin(mouseRotation * Math.PI / 180)) < 0.01;
