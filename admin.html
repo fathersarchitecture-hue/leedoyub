@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=7">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1200, initial-scale=0.5" />
   <title>Admin — Lee Doyub</title>
@@ -46,7 +46,7 @@
     #works-table th, #works-table td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #works-table td { padding: 5px 6px; vertical-align: middle; }
     #works-table colgroup col.col-price { width: 140px; }
-    .sold-sticker { display: inline-block; background: #d92323; color: #fff; font-weight: 700;
+    .not-for-sale { display: inline-block; color: #2563eb; font-weight: 700; margin-left: 6px; } .sold-sticker { display: inline-block; background: #d92323; color: #fff; font-weight: 700;
       font-size: 10px; letter-spacing: .08em; padding: 2px 7px; border-radius: 999px;
       transform: rotate(-4deg); margin-left: 6px; vertical-align: middle;
       box-shadow: 0 1px 3px rgba(0,0,0,.25); }
@@ -556,7 +556,7 @@
           <input id="f-price" type="text" placeholder="e.g. ₩1,200,000">
         </div>
         <div class="field">
-          <label><input id="f-sold" type="checkbox"> Sold<span class="sold-sticker">SOLD</span></label>
+          <label><input id="f-sold" type="checkbox"> Sold<span class="sold-sticker">SOLD</span></label> <label><input id="f-not-for-sale" type="checkbox"> Not for sale<span class="not-for-sale">NOT FOR SALE</span></label>
         </div>
       <div class="field">
         <label for="f-description">Description</label>
@@ -1057,7 +1057,7 @@ function loadWorks() {
           '<td class="col-medium">' + esc(d.medium || "") + '</td>' +
           '<td class="col-size">' + esc(d.size || "") + '</td>' +
           '<td class="col-year">' + esc(String(d.year || "")) + '</td>' +
-          '<td class="col-price">' + esc(d.price || "") + (d.sold ? '<span class="sold-sticker">SOLD</span>' : '') + '</td>' +
+          '<td class="col-price">' + (/^not for sale$/i.test((d.price || "").trim()) ? "" : esc(d.price || "")) + (d.sold ? '<span class="sold-sticker">SOLD</span>' : '') + ((d.notForSale || /^not for sale$/i.test((d.price || "").trim())) ? '<span class="not-for-sale">NOT FOR SALE</span>' : '') + '</td>' +
           '<td class="col-actions"><div class="actions-wrap">' +
             '<button class="btn-action edit-btn" data-id="' + item.id + '">Edit</button>' +
             '<button class="btn-action del delete-btn" data-id="' + item.id + '">Delete</button>' +
@@ -1140,7 +1140,7 @@ function loadWorks() {
     initFormDims(d);
       document.getElementById("f-year").value = d.year || "";
     document.getElementById("f-price").value = d.price || "";
-    document.getElementById("f-sold").checked = !!d.sold;
+    document.getElementById("f-sold").checked = !!d.sold; document.getElementById("f-not-for-sale").checked = !!d.notForSale || /^not for sale$/i.test((d.price || "").trim());
       document.getElementById("f-description").value = d.description || "";
       existingUrls         = (d.imageUrls || []).slice();
       existingOriginalUrls = (d.imageUrlsOriginal || []).slice();
@@ -1174,7 +1174,7 @@ var data = {
     type:   formType,
       year:        parseInt(document.getElementById("f-year").value, 10),
       price:  document.getElementById("f-price").value.trim(),
-      sold:   document.getElementById("f-sold").checked,
+      sold:   document.getElementById("f-sold").checked, notForSale: document.getElementById("f-not-for-sale").checked,
       description: (document.getElementById("f-description").value || "").trim()
     };
 
